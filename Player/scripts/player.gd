@@ -1,103 +1,227 @@
-class_name Player extends CharacterBody2D # 玩家角色，繼承 CharacterBody2D
-
-signal direction_changed(new_direction : Vector2 ) # 當面向變化時對外廣播
-signal player_damaged( hurt_box : HurtBox )
-#signal player_destroyd( hurt_box : HurtBox )
-
-const DIR_4 = [ Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP ] # 四向列表用於索引
-
-var direction : Vector2 = Vector2.ZERO # 向量預設為0
-var cardinal_direction : Vector2 = Vector2.DOWN # 記錄四方向朝向，初始向下
-
-var invulnerable : bool = false
-var hp : int = 6
-var max_hp : int = 6
+class_name Player
+extends CharacterBody2D
 
 
-@onready var effect_animation_player: AnimationPlayer = $EffectAnimationPlayer
-@onready var animation_player : AnimationPlayer = $AnimationPlayer 
-@onready var state_machine: PlayerStateMachine = $StateMachine
-@onready var sprite : Sprite2D = $Sprite2D 
-@onready var hit_box: HitBox = $HitBox
+signal direction_changed(new_direction: Vector2)
+signal player_damaged(hit_box: Node)
 
 
+@export var move_speed: float = 120.0
+@export var hp: int = 3
 
-func _ready() -> void: # 場景載入完成後的初始化
-	PlayerManager.player = self
-	state_machine.initialize(self) # 將自身傳入狀態機完成初始化
-	update_hp(99)
-	hit_box.damaged.connect(_take_damage)
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D") as Sprite2D
+@onready var state_machine: PlayerStateMachine = get_node_or_null("StateMachine") as PlayerStateMachine
+@onready var hurt_box: Area2D = get_node_or_null("HurtBox") as Area2D
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
+@onready var effect_animation_player: AnimationPlayer = get_node_or_null("EffectAnimationPlayer") as AnimationPlayer
 
+var direction: Vector2 = Vector2.ZERO
+var cardinal_direction: Vector2 = Vector2.DOWN
+var attack_direction: Vector2 = Vector2.RIGHT
 
-func _process(_delta: float) -> void: # 每幀計算輸入方向
-	# direction.x = Input.get_action_strength("right") - Input.get_action_strength("left") 
-	# 舊寫法：透過動作強度求水平輸入
-	# direction.y = Input.get_action_strength("down") - Input.get_action_strength("up") 
-	# 舊寫法：透過動作強度求垂直輸入
-	direction = Vector2( # 採用 get_axis 組合成方向
-		Input.get_axis("left","right"), # 取得水平軸輸入，範圍 -1 到 1
-		Input.get_axis("up","down") # 取得垂直軸輸入，範圍 -1 到 1
-		).normalized() # 歸一化防止斜向超速
-	pass # 保留接口
-	
-func _physics_process(_delta):	 # 物理幀更新移動
-	move_and_slide()	# 根據 velocity 執行滑移移動
-	pass # 佔位便於擴展
+var attack_pivot: Node2D = null
+var attack_hit_box: Area2D = null
+var attack_collision_shape: CollisionShape2D = null
 
-func set_direction() -> bool:# 根據輸入更新面向
-	if direction == Vector2.ZERO: # 無輸入時不改變面向
-		return false# 返回 false 表示方向未變
-	
-	var direction_id : int = int( round(( direction + cardinal_direction * 0.1 ).angle() / TAU * DIR_4.size() ) ) # 將角度映射到四向索引
-	var new_dir = DIR_4[ direction_id] # 用索引取得新的朝向
-	
-	
-	if new_dir == cardinal_direction: # 若朝向未變化
-		return false # 返回 false 跳過後續
-	cardinal_direction = new_dir# 記錄新的朝向
-	direction_changed.emit(new_dir) # 通知監聽者方向變化
-	sprite.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1# 根據左右朝向翻轉精靈
-	return true	# 返回 true 表示更新成功
+var invulnerable: bool = false
 
 
-func update_animation(state : String) -> void:# 切換動畫狀態
-	animation_player.play(state + "_" + anim_direction())# 播放帶朝向後綴的動畫
+func _ready() -> void:
+	_setup_attack_nodes()
+	set_attack_hit_box_enabled(false)
+
+	if state_machine != null:
+		state_machine.initialize(self)
+	else:
+		push_warning("Player 找不到 StateMachine")
+
+	if hurt_box != null and hurt_box.has_signal("damaged"):
+		if not hurt_box.is_connected("damaged", Callable(self, "_take_damage")):
+			hurt_box.connect("damaged", Callable(self, "_take_damage"))
 
 
-func anim_direction() -> String:# 生成動畫方向字串
-	if cardinal_direction == Vector2.DOWN: # 面向下時
-		return "down"# 返回 down
-	elif cardinal_direction == Vector2.UP: # 面向上時
-		return "up"	# 返回 up
-	else: # 左右時
-		return "side"# 返回 side
+func _process(_delta: float) -> void:
+	direction = _read_movement_input()
 
 
-func _take_damage(hurt_box : HurtBox) -> void:
-	
-	if invulnerable == true:
+func _physics_process(_delta: float) -> void:
+	update_attack_direction_to_mouse()
+	move_and_slide()
+
+
+func _setup_attack_nodes() -> void:
+	var pivot_node: Node = get_node_or_null("AttackPivot")
+
+	if pivot_node is Node2D:
+		attack_pivot = pivot_node as Node2D
+	elif pivot_node != null:
+		push_warning("AttackPivot 存在，但類型不是 Node2D。請把 AttackPivot 的類型改成 Node2D")
+	else:
+		attack_pivot = Node2D.new()
+		attack_pivot.name = "AttackPivot"
+		add_child(attack_pivot)
+		push_warning("Player 沒有 AttackPivot，已在執行時建立。建議你在場景中手動建立 AttackPivot(Node2D)")
+
+	if attack_pivot != null:
+		attack_hit_box = attack_pivot.get_node_or_null("HitBox") as Area2D
+
+	if attack_hit_box == null:
+		attack_hit_box = get_node_or_null("HitBox") as Area2D
+
+	if attack_hit_box != null and attack_pivot != null and attack_hit_box.get_parent() != attack_pivot:
+		attack_hit_box.reparent(attack_pivot, true)
+
+	if attack_hit_box != null:
+		attack_collision_shape = attack_hit_box.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	else:
+		push_warning("Player 找不到 HitBox。請確認 HitBox 在 Player/AttackPivot/HitBox")
+
+
+func _read_movement_input() -> Vector2:
+	var input_vector := Vector2.ZERO
+
+	input_vector.x = _action_strength_safe("right") - _action_strength_safe("left")
+	input_vector.y = _action_strength_safe("down") - _action_strength_safe("up")
+
+	return input_vector.normalized()
+
+
+func _action_strength_safe(action_name: StringName) -> float:
+	if not InputMap.has_action(action_name):
+		return 0.0
+
+	return Input.get_action_strength(action_name)
+
+
+func wants_attack() -> bool:
+	if not InputMap.has_action("attack"):
+		return false
+
+	return Input.is_action_just_pressed("attack")
+
+
+func update_attack_direction_to_mouse() -> void:
+	if attack_pivot == null:
 		return
-	update_hp(-hurt_box.damage)
-	if hp > 0:
-		player_damaged.emit( hurt_box )
-	else  :
-		#playey_destroyd.emit( hurt_box )
-		player_damaged.emit( hurt_box )
-		update_hp(99)
+
+	var direction_to_mouse: Vector2 = get_global_mouse_position() - global_position
+
+	if direction_to_mouse.length() < 1.0:
+		return
+
+	var raw_direction: Vector2 = direction_to_mouse.normalized()
+
+	if abs(raw_direction.x) > abs(raw_direction.y):
+		if raw_direction.x > 0:
+			attack_direction = Vector2.RIGHT
+		else:
+			attack_direction = Vector2.LEFT
+	else:
+		if raw_direction.y > 0:
+			attack_direction = Vector2.DOWN
+		else:
+			attack_direction = Vector2.UP
+
+	attack_pivot.rotation = attack_direction.angle()+ deg_to_rad(90)
 
 
-func update_hp( _delta : int ) -> void:
-	
-	hp =  clampi(hp + _delta ,0,max_hp)
-		
-	PlayerHur.update_hp(hp,max_hp)
-	
-	
-func make_invulnerable(_duration : float = 1.0 ) -> void:
+func lock_attack_direction_to_mouse() -> void:
+	update_attack_direction_to_mouse()
+
+
+func set_attack_hit_box_enabled(enabled: bool) -> void:
+	if attack_hit_box != null:
+		attack_hit_box.set_deferred("monitoring", enabled)
+
+	if attack_collision_shape != null:
+		attack_collision_shape.set_deferred("disabled", not enabled)
+
+
+func set_direction(new_direction: Vector2 = Vector2.ZERO) -> bool:
+	if new_direction == Vector2.ZERO:
+		new_direction = direction
+
+	if new_direction == Vector2.ZERO:
+		return false
+
+	var new_cardinal_direction: Vector2 = cardinal_direction
+
+	if abs(new_direction.x) > abs(new_direction.y):
+		if new_direction.x > 0:
+			new_cardinal_direction = Vector2.RIGHT
+		else:
+			new_cardinal_direction = Vector2.LEFT
+	else:
+		if new_direction.y > 0:
+			new_cardinal_direction = Vector2.DOWN
+		else:
+			new_cardinal_direction = Vector2.UP
+
+	if new_cardinal_direction == cardinal_direction:
+		return false
+
+	cardinal_direction = new_cardinal_direction
+	direction_changed.emit(cardinal_direction)
+
+	if sprite != null:
+		if cardinal_direction == Vector2.LEFT:
+			sprite.scale.x = -abs(sprite.scale.x)
+		elif cardinal_direction == Vector2.RIGHT:
+			sprite.scale.x = abs(sprite.scale.x)
+
+	return true
+
+
+func update_animation(state_name: String) -> void:
+	if animation_player == null:
+		return
+
+	var animation_name := state_name + "_" + anim_direction()
+
+	if animation_player.has_animation(animation_name):
+		animation_player.play(animation_name)
+	elif animation_player.has_animation(state_name):
+		animation_player.play(state_name)
+
+
+func anim_direction() -> String:
+	match cardinal_direction:
+		Vector2.UP:
+			return "up"
+		Vector2.DOWN:
+			return "down"
+		Vector2.LEFT:
+			return "side"
+		Vector2.RIGHT:
+			return "side"
+		_:
+			return "down"
+
+
+func _take_damage(hit_box: Node) -> void:
+	if invulnerable:
+		return
+
+	player_damaged.emit(hit_box)
+	update_hp(-1)
+
+
+func update_hp(value: int) -> void:
+	hp += value
+
+	if hp <= 0:
+		hp = 0
+
+
+func make_invulnerable(duration: float = 1.0) -> void:
 	invulnerable = true
-	hit_box.monitoring = false
 
-	await get_tree().create_timer(_duration).timeout
-	#一個計時器
+	if hurt_box != null:
+		hurt_box.set_deferred("monitoring", false)
+
+	await get_tree().create_timer(duration).timeout
+
 	invulnerable = false
-	hit_box.monitoring = true
+
+	if hurt_box != null:
+		hurt_box.set_deferred("monitoring", true)

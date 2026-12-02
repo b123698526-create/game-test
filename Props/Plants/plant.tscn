@@ -1,14 +1,16 @@
-[gd_scene load_steps=6 format=3 uid="uid://4ckfdl8lrypb"]
+[gd_scene load_steps=8 format=3 uid="uid://4ckfdl8lrypb"]
 
 [ext_resource type="Script" uid="uid://jx6b73a3xliq" path="res://Props/Plants/plant.gd" id="1_djs60"]
 [ext_resource type="Texture2D" uid="uid://cuhx0jh7y17i6" path="res://Props/Strits/Props.png" id="1_qsug5"]
 [ext_resource type="PackedScene" uid="uid://d0hvxu0a0g2nj" path="res://GeneralNods/HitBox/hit_box.tscn" id="2_djs60"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0y2q1"]
-size = Vector2(27, 31)
+[ext_resource type="PackedScene" uid="uid://cf1tyb6862ljg" path="res://GeneralNods/HurtBox/hurt_box.tscn" id="4_0y2q1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_djs60"]
-size = Vector2(25, 13)
+size = Vector2(20.96774, 21.73436)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0y2q1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0y2q1"]
 
 [node name="Plant" type="Node2D"]
 script = ExtResource("1_djs60")
@@ -18,18 +20,27 @@ texture = ExtResource("1_qsug5")
 hframes = 16
 vframes = 3
 
-[node name="HitBox" parent="." instance=ExtResource("2_djs60")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
-position = Vector2(-0.5, 1.5)
-shape = SubResource("RectangleShape2D_0y2q1")
-debug_color = Color(1, 0, 0, 0.41960785)
-
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-0.5, 9.5)
+position = Vector2(0, 2)
+scale = Vector2(1.2400002, 1.2800012)
 shape = SubResource("RectangleShape2D_djs60")
 debug_color = Color(0.15294118, 0.58431375, 0.43529412, 1)
+
+[node name="HitBox" parent="." instance=ExtResource("2_djs60")]
+collision_layer = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0y2q1")
+
+[node name="HurtBox" parent="." instance=ExtResource("4_0y2q1")]
+collision_layer = 256
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_0y2q1")

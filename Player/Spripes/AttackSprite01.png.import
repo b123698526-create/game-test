@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbpoh875pa70b"
-path="res://.godot/imported/AttackSprite01.png-dd6fd888cff2fcda0550ba2e230974a3.ctex"
+path="res://.godot/imported/AttackSprite01.png-a07d905dc4ed3e7c4553f4f361853385.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Player/Spripes/AttackSprite01.png"
-dest_files=["res://.godot/imported/AttackSprite01.png-dd6fd888cff2fcda0550ba2e230974a3.ctex"]
+source_file="res://Player/spripes/AttackSprite01.png"
+dest_files=["res://.godot/imported/AttackSprite01.png-a07d905dc4ed3e7c4553f4f361853385.ctex"]
 
 [params]
 

@@ -1,0 +1,99 @@
+[gd_scene load_steps=17 format=3 uid="uid://bcxt6hcu7x2v4"]
+
+[ext_resource type="Script" uid="uid://c0lrswlbgbdg6" path="res://Enemies/script/enemy_state_machine.gd" id="1_awpkf"]
+[ext_resource type="Script" uid="uid://dq4xpad2b1dq2" path="res://Enemies/script/enemy.gd" id="1_ymdnw"]
+[ext_resource type="PackedScene" uid="uid://cf1tyb6862ljg" path="res://GeneralNods/HurtBox/hurt_box.tscn" id="2_nhpn7"]
+[ext_resource type="Script" uid="uid://dw1yaybaaq8cg" path="res://Enemies/script/states/enemy_state_idle.gd" id="3_61blw"]
+[ext_resource type="PackedScene" uid="uid://d0hvxu0a0g2nj" path="res://GeneralNods/HitBox/hit_box.tscn" id="3_qdh2d"]
+[ext_resource type="PackedScene" uid="uid://cqacukvu57cda" path="res://GeneralNods/detection_range.tscn" id="4_1bxtk"]
+[ext_resource type="Script" uid="uid://bfyx886fyta5f" path="res://Enemies/script/states/enemy_state_wander.gd" id="4_lp66k"]
+[ext_resource type="Script" uid="uid://c2nandginx8if" path="res://Enemies/script/states/enemy_state_chase.gd" id="5_2ugcd"]
+[ext_resource type="Script" uid="uid://cbidcimaelfrj" path="res://Enemies/script/states/enemy_state_stun.gd" id="5_cpa6d"]
+[ext_resource type="Script" uid="uid://e21xbe8adwd3" path="res://Enemies/script/states/enemy_state_destroy.gd" id="6_x63h6"]
+[ext_resource type="Script" uid="uid://coxq7t8l4pg23" path="res://Enemies/script/states/enemy_state_attack.gd" id="10_1bxtk"]
+[ext_resource type="SpriteFrames" uid="uid://srogwia2tq3v" path="res://Enemies/watcher_bat/watcher_bat.tres" id="11_erdxo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ymdnw"]
+radius = 35.146454
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tmgjp"]
+radius = 17.029383
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_avgv6"]
+radius = 40.98078
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bxtk"]
+
+[node name="watcher_bat" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 257
+collision_mask = 16
+script = ExtResource("1_ymdnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.3, 0.3)
+shape = SubResource("CircleShape2D_ymdnw")
+
+[node name="HitBox" parent="." instance=ExtResource("3_qdh2d")]
+light_mask = 0
+visibility_layer = 2
+position = Vector2(0, -7)
+scale = Vector2(1.0000002, 1.0000002)
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -6.9999986)
+shape = SubResource("CircleShape2D_tmgjp")
+debug_color = Color(0.6312999, 0.5037914, 0.4542777, 0.41960785)
+
+[node name="HurtBox" parent="." instance=ExtResource("2_nhpn7")]
+light_mask = 0
+visibility_layer = 2
+position = Vector2(0, -8)
+rotation = -0.019292738
+scale = Vector2(0.47001457, 0.45399475)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0.24626732, -13.272551)
+shape = SubResource("CircleShape2D_avgv6")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="DetectionRange" parent="." instance=ExtResource("4_1bxtk")]
+position = Vector2(0, 9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
+position = Vector2(0, -12.999999)
+scale = Vector2(7, 7)
+shape = SubResource("CircleShape2D_1bxtk")
+
+[node name="EnemyStateMachine" type="Node" parent="."]
+script = ExtResource("1_awpkf")
+
+[node name="idle" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("chase_state", "next_state")]
+script = ExtResource("3_61blw")
+chase_state = NodePath("../chase")
+next_state = NodePath("../wander")
+
+[node name="wander" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("4_lp66k")
+
+[node name="chase" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("attack_state", "next_state")]
+script = ExtResource("5_2ugcd")
+attack_state = NodePath("../attack")
+next_state = NodePath("../wander")
+
+[node name="attack" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("10_1bxtk")
+next_state = NodePath("../chase")
+
+[node name="stun" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("5_cpa6d")
+next_state = NodePath("../idle")
+
+[node name="destroy" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("6_x63h6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("11_erdxo")
+animation = &"destroy_up"
+autoplay = "idle_down"

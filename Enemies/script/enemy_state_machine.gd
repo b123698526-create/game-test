@@ -1,52 +1,103 @@
-class_name EnemyStateMachine extends Node	# 敵人狀態機
-
-var states: Array[EnemyState] = []	# 收集到的敵人狀態
-var prev_state: EnemyState	# 前一個狀態
-var current_state: EnemyState	# 目前狀態
+class_name EnemyStateMachine
+extends Node
 
 
-func _ready() -> void:	# 初始化：先停用更新
+var states: Array[EnemyState] = []
+var prev_state: EnemyState = null
+var current_state: EnemyState = null
+
+
+func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
-	pass
 
 
-func _process(delta: float) -> void:	# 每幀邏輯更新
-	if current_state == null or current_state.enemy == null:
+func _process(delta: float) -> void:
+	if current_state == null:
 		return
+
+	if current_state.enemy == null:
+		return
+
 	change_state(current_state.process(delta))
-	pass
 
 
-func _physics_process(delta: float) -> void:# 每幀物理更新
-	
-	if current_state == null or current_state.enemy == null:
+func _physics_process(delta: float) -> void:
+	if current_state == null:
 		return
+
+	if current_state.enemy == null:
+		return
+
 	change_state(current_state.physics(delta))
-	pass
 
 
-func initialize(_enemy: Enemy) -> void:	# 初始化：注入 Enemy 並收集狀態
+func initialize(_enemy: Enemy) -> void:
 	states.clear()
-	for c in get_children():	# 掃描子節點
-		if c is EnemyState:
-			states.append(c)
-	
-	for s in states:	# 注入引用並初始化
-		s.enemy = _enemy
-		s.state_machine = self
-		s.init()
+
+	for child in get_children():
+		if child is EnemyState:
+			states.append(child)
+
+	for state in states:
+		state.enemy = _enemy
+		state.state_machine = self
+		state.init()
+
+	if _enemy.animation_player != null:
+		var callable_player := Callable(self, "_on_animation_player_finished")
+
+		if not _enemy.animation_player.animation_finished.is_connected(callable_player):
+			_enemy.animation_player.animation_finished.connect(callable_player)
+
+	if _enemy.animated_sprite != null:
+		var callable_sprite := Callable(self, "_on_animated_sprite_finished")
+
+		if not _enemy.animated_sprite.animation_finished.is_connected(callable_sprite):
+			_enemy.animated_sprite.animation_finished.connect(callable_sprite)
+
+	current_state = null
+	prev_state = null
 
 	if states.size() > 0:
 		change_state(states[0])
 		process_mode = Node.PROCESS_MODE_INHERIT
-	pass
 
 
-func change_state(new_state: EnemyState) -> void:	# 狀態切換
-	if new_state == null or new_state == current_state:
+func change_state(new_state: EnemyState) -> void:
+	if new_state == null:
 		return
-	if current_state:
+
+	if new_state == current_state:
+		return
+
+	var current_state_name: String = "null"
+
+	if current_state != null:
+		current_state_name = String(current_state.name)
+
+	print("CHANGE STATE: ", current_state_name, " -> ", String(new_state.name))
+
+	if current_state != null:
 		current_state.exit()
+
 	prev_state = current_state
 	current_state = new_state
 	current_state.enter()
+
+
+func _on_animation_player_finished(anim_name: StringName) -> void:
+	if current_state != null:
+		current_state.animation_finished(anim_name)
+
+
+func _on_animated_sprite_finished() -> void:
+	if current_state == null:
+		return
+
+	if current_state.enemy == null:
+		return
+
+	if current_state.enemy.animated_sprite == null:
+		return
+
+	current_state.animation_finished(current_state.enemy.animated_sprite.animation)

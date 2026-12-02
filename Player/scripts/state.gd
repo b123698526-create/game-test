@@ -1,25 +1,30 @@
-class_name State extends Node # 狀態基類，繼承 Node
+class_name State
+extends Node
 
-static  var player: Player
-static  var state_machine: PlayerStateMachine 
 
-func _ready() -> void:# 基類初始化暫不處理
-	pass 
+var player: Node2D
+var state_machine: PlayerStateMachine
+
 
 func init() -> void:
 	pass
 
-func enter() -> void:# 狀態進入時的掛鉤
+
+func enter() -> void:
 	pass
 
-func exit() -> void: # 狀態退出時的掛鉤
+
+func exit() -> void:
 	pass
 
-func process(_delta : float) -> State:# 每幀更新，可返回要切換的狀態
+
+func process(_delta: float) -> State:
 	return null
 
-func physics(_delta : float) -> State:# 物理幀更新，可返回要切換的狀態
+
+func physics(_delta: float) -> State:
 	return null
-	
-func handle_input( _event : InputEvent ) -> State:# 輸入事件處理，可返回要切換的狀態
+
+
+func handle_input(_event: InputEvent) -> State:
 	return null

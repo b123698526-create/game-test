@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cqacukvu57cda"]
+
+[node name="DetectionRange" type="Area2D"]
+scale = Vector2(1.0000001, 1.0000001)

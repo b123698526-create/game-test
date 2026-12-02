@@ -1,0 +1,94 @@
+[gd_scene load_steps=16 format=3 uid="uid://n4n4f86uvxe8"]
+
+[ext_resource type="Script" uid="uid://dq4xpad2b1dq2" path="res://Enemies/script/enemy.gd" id="1_itqpf"]
+[ext_resource type="PackedScene" uid="uid://d0hvxu0a0g2nj" path="res://GeneralNods/HitBox/hit_box.tscn" id="2_2rwbp"]
+[ext_resource type="PackedScene" uid="uid://cf1tyb6862ljg" path="res://GeneralNods/HurtBox/hurt_box.tscn" id="3_p0c6u"]
+[ext_resource type="Script" uid="uid://dw1yaybaaq8cg" path="res://Enemies/script/states/enemy_state_idle.gd" id="4_es76l"]
+[ext_resource type="Script" uid="uid://c0lrswlbgbdg6" path="res://Enemies/script/enemy_state_machine.gd" id="4_p0c6u"]
+[ext_resource type="Script" uid="uid://bfyx886fyta5f" path="res://Enemies/script/states/enemy_state_wander.gd" id="5_8k2ks"]
+[ext_resource type="Script" uid="uid://cbidcimaelfrj" path="res://Enemies/script/states/enemy_state_stun.gd" id="6_blpaj"]
+[ext_resource type="Script" uid="uid://c2nandginx8if" path="res://Enemies/script/states/enemy_state_chase.gd" id="7_m5fas"]
+[ext_resource type="Script" uid="uid://e21xbe8adwd3" path="res://Enemies/script/states/enemy_state_destroy.gd" id="8_2kd4g"]
+[ext_resource type="Script" uid="uid://coxq7t8l4pg23" path="res://Enemies/script/states/enemy_state_attack.gd" id="9_8k2ks"]
+[ext_resource type="SpriteFrames" uid="uid://cqubmpkx76pky" path="res://Enemies/Boss/noe/boss.tres" id="11_qs33q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qs33q"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8k2ks"]
+radius = 17.117243
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blpaj"]
+radius = 15.047167
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m5fas"]
+radius = 11.001817
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+position = Vector2(7, -33)
+script = ExtResource("1_itqpf")
+hp = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7, 33)
+shape = SubResource("CircleShape2D_qs33q")
+
+[node name="HitBox" parent="." instance=ExtResource("2_2rwbp")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(-6.9999995, 10)
+scale = Vector2(1, 1.8057816)
+shape = SubResource("CircleShape2D_8k2ks")
+debug_color = Color(0.8707875, 0.0004978645, 0.8494648, 0.41960785)
+
+[node name="HurtBox" parent="." instance=ExtResource("3_p0c6u")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(-7, 11)
+scale = Vector2(1, 1.6799997)
+shape = SubResource("CircleShape2D_blpaj")
+debug_color = Color(0.6509804, 0.6901961, 0, 0.41960785)
+
+[node name="DetectionRange" type="Area2D" parent="."]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
+position = Vector2(-6.9999967, 13)
+scale = Vector2(6, 6)
+shape = SubResource("CircleShape2D_m5fas")
+
+[node name="EnemyStateMachine" type="Node" parent="."]
+script = ExtResource("4_p0c6u")
+
+[node name="idle" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("chase_state", "next_state")]
+script = ExtResource("4_es76l")
+chase_state = NodePath("../chase")
+next_state = NodePath("../wander")
+
+[node name="wander" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("5_8k2ks")
+
+[node name="chase" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("attack_state", "next_state")]
+script = ExtResource("7_m5fas")
+chase_speed = 100.0
+attack_distance = 54.0
+attack_state = NodePath("../attack")
+next_state = NodePath("../wander")
+
+[node name="attack" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("9_8k2ks")
+next_state = NodePath("../chase")
+
+[node name="stun" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("6_blpaj")
+next_state = NodePath("../idle")
+
+[node name="destroy" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("8_2kd4g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, 16)
+sprite_frames = ExtResource("11_qs33q")
+animation = &"idle_up"
+autoplay = "idle_down"
+offset = Vector2(18, -9)

@@ -1,58 +1,92 @@
-class_name State_stun extends State # 行走狀態，繼承 State
+class_name State_stun
+extends State
 
-@export var knockback_speed : float = 200.0
-@export var decelerate_speed : float = 10.0
-@export var invulnerable_duration : float = 1.0
 
-@onready var idle: State = $"../Idle"# 待機狀態引用
+@export var knockback_speed: float = 90.0
+@export var decelerate_speed: float = 900.0
+@export var stun_duration: float = 0.18
+@export var invulnerable_duration: float = 0.6
 
-var animation_finished_flag: bool = false
-var hurt_box : HurtBox
-var direction : Vector2
+@onready var idle: State = $"../Idle"
 
-var next_state : State = null
+var hit_box: Node2D = null
+var next_state: State = null
+var _stun_timer_running: bool = false
+
 
 func init() -> void:
-	player.player_damaged.connect( _player_damage)
+	if player == null:
+		return
+
+	if player.has_signal("player_damaged"):
+		if not player.player_damaged.is_connected(_player_damage):
+			player.player_damaged.connect(_player_damage)
 
 
-func enter() -> void:# 進入行走狀態時設定動畫
-	
-	player.animation_player.animation_finished.connect(animation_finished)
+func enter() -> void:
+	next_state = null
+	_stun_timer_running = false
 
-	direction = player.global_position.direction_to(hurt_box.global_position)
-	player.velocity = direction * -knockback_speed
+	var knockback_direction: Vector2 = Vector2.ZERO
+
+	if hit_box != null:
+		knockback_direction = hit_box.global_position.direction_to(player.global_position)
+	else:
+		knockback_direction = -player.cardinal_direction
+
+	if knockback_direction == Vector2.ZERO:
+		knockback_direction = Vector2.DOWN
+
+	player.velocity = knockback_direction.normalized() * knockback_speed
+
 	player.set_direction()
 	player.update_animation("stun")
-	
-	player.make_invulnerable( invulnerable_duration )
-	player.effect_animation_player.play("damaged" )
-	
+	player.make_invulnerable(invulnerable_duration)
 
-func exit() -> void: # 離開行走狀態暫不處理
-	next_state =null
-	player.animation_player.animation_finished.disconnect(animation_finished)
-	
-	
-	
-func process( _delta : float) -> State:# 每幀更新移動並判斷切換	
-	player.velocity = player.velocity * decelerate_speed * _delta
+	if player.effect_animation_player != null:
+		if player.effect_animation_player.has_animation("damaged"):
+			player.effect_animation_player.play("damaged")
+
+	_start_stun_timer()
+
+
+func exit() -> void:
+	next_state = null
+	player.velocity = Vector2.ZERO
+
+
+func process(_delta: float) -> State:
 	return next_state
-	
 
-func physics(_delta : float) -> State:# 物理幀未額外處理
-	return null# 保持當前狀態
 
-	
-func handle_input( _event : InputEvent ) -> State:# 處理攻擊輸入
-	return null# 其他輸入不切換
+func physics(delta: float) -> State:
+	player.velocity = player.velocity.move_toward(Vector2.ZERO, decelerate_speed * delta)
+	return null
 
-func _player_damage( _hurt_box : HurtBox ) -> void :
-	
-	hurt_box = _hurt_box
+
+func handle_input(_event: InputEvent) -> State:
+	return null
+
+
+func _player_damage(_hit_box: Node) -> void:
+	if _hit_box is Node2D:
+		hit_box = _hit_box as Node2D
+	else:
+		hit_box = null
+
 	state_machine.change_state(self)
 
 
-func animation_finished(_anim_name) -> void:
-	next_state = idle
-	
+func _start_stun_timer() -> void:
+	if _stun_timer_running:
+		return
+
+	_stun_timer_running = true
+	_wait_for_stun_end()
+
+
+func _wait_for_stun_end() -> void:
+	await get_tree().create_timer(stun_duration).timeout
+
+	if state_machine.current_state == self:
+		next_state = idle

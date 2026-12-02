@@ -1,18 +1,92 @@
-class_name LevelTileMap extends TileMapLayer# 關卡 TileMap，繼承 TileMapLayer
+class_name LevelMap
+extends Node2D
+
+@export var is_start_map: bool = false
+@export var map_id: String = ""
+
+@export var camera_bounds_layer_path: NodePath = ^"Drawings/Wall"
+@export var player_bounds_layer_path: NodePath = ^"Drawings/Floor"
+@export var player_spawn_path: NodePath = ^"PlayerSpawn"
+
+@export var camera_bounds_padding: Vector2 = Vector2.ZERO
+@export var player_padding: float = 48.0
 
 
 
-func _ready() -> void:# 初始化時
-	LevelManager.ChangeTilemapBounds( GetTilemapBounds() )# 計算邊界並通知管理器
-	pass # 佔位
+signal TileMapBoundsChanged(bounds: Rect2)
+
+var current_tilemap_bounds: Rect2 = Rect2()
+var current_player_bounds: Rect2 = Rect2()
 
 
-func GetTilemapBounds() -> Array[ Vector2 ]:# 回傳已用區域的世界邊界 [左上, 右下]
-	var bounds : Array[ Vector2 ] = []	# 存放邊界的陣列
-	bounds.append(
-		Vector2(get_used_rect().position * rendering_quadrant_size)# 左上角：已用矩形位置 * 象限大小
+func ChangeTilemapBounds(bounds: Rect2) -> void:
+	current_tilemap_bounds = bounds
+	TileMapBoundsChanged.emit(bounds)
+
+func get_map_label() -> String:
+	if map_id.is_empty():
+		return name
+
+	return map_id
+
+
+func activate_map() -> void:
+	show()
+	process_mode = Node.PROCESS_MODE_INHERIT
+
+	var camera_bounds := get_camera_bounds()
+	LevelManager.ChangeTilemapBounds(camera_bounds)
+
+	var player_bounds := get_player_bounds()
+	LevelManager.current_player_bounds = player_bounds
+
+
+func deactivate_map() -> void:
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func get_player_spawn_position() -> Vector2:
+	var spawn := get_node_or_null(player_spawn_path) as Node2D
+
+	if spawn == null:
+		return global_position
+
+	return spawn.global_position
+
+
+func get_camera_bounds() -> Rect2:
+	var layer := get_node_or_null(camera_bounds_layer_path) as TileMapLayer
+
+	if layer == null:
+		push_warning("找不到相機邊界圖層：" + str(camera_bounds_layer_path))
+		return Rect2(global_position, Vector2.ZERO)
+
+	return _get_layer_global_bounds(layer).grow_individual(
+		camera_bounds_padding.x,
+		camera_bounds_padding.y,
+		camera_bounds_padding.x,
+		camera_bounds_padding.y
 	)
-	bounds.append(
-		Vector2(get_used_rect().end * rendering_quadrant_size)	# 右下角：已用矩形結尾 * 象限大小
-	)
-	return bounds 	# 回傳兩個點
+
+
+func get_player_bounds() -> Rect2:
+	var layer := get_node_or_null(player_bounds_layer_path) as TileMapLayer
+
+	if layer == null:
+		push_warning("找不到玩家邊界圖層：" + str(player_bounds_layer_path))
+		return Rect2(global_position, Vector2.ZERO)
+
+	return _get_layer_global_bounds(layer).grow(-player_padding)
+
+
+func _get_layer_global_bounds(layer: TileMapLayer) -> Rect2:
+	var used_rect: Rect2i = layer.get_used_rect()
+	var tile_size: Vector2 = layer.tile_set.tile_size
+
+	var local_position := Vector2(used_rect.position) * tile_size
+	var local_size := Vector2(used_rect.size) * tile_size
+
+	var global_position := layer.to_global(local_position)
+
+	return Rect2(global_position, local_size)
