@@ -35,10 +35,17 @@ func activate_map() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 
 	var camera_bounds := get_camera_bounds()
-	LevelManager.ChangeTilemapBounds(camera_bounds)
-
 	var player_bounds := get_player_bounds()
-	LevelManager.current_player_bounds = player_bounds
+
+	var camera_points: Array[Vector2] = [
+		camera_bounds.position,
+		camera_bounds.end
+	]
+	var player_points: Array[Vector2] = [
+		player_bounds.position,
+		player_bounds.end
+	]
+	LevelManager.ChangeMapBounds(camera_points, player_points)
 
 
 func deactivate_map() -> void:
