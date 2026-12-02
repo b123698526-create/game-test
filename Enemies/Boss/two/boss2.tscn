@@ -20,6 +20,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_4abdg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gb3uf"]
+radius = 7.091491
 
 [node name="CharacterBody2D2" type="CharacterBody2D"]
 script = ExtResource("1_4w852")
@@ -34,7 +35,7 @@ shape = SubResource("CircleShape2D_fjwbl")
 [node name="HitBox" parent="." instance=ExtResource("1_maqqy")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
-position = Vector2(-7.1054274e-15, -14)
+position = Vector2(-7.1054274e-15, -24)
 scale = Vector2(7, 7)
 shape = SubResource("CircleShape2D_bim20")
 debug_color = Color(1, 0, 0, 0.41960785)
@@ -42,14 +43,15 @@ debug_color = Color(1, 0, 0, 0.41960785)
 [node name="HurtBox" parent="." instance=ExtResource("2_rimnd")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
-position = Vector2(0, -21)
+position = Vector2(-1.1920929e-07, -22.000002)
 scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_4abdg")
 
 [node name="DetectionRange" parent="." instance=ExtResource("2_4wvcg")]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="DetectionRange"]
-scale = Vector2(11, 11)
+position = Vector2(0, -23.999998)
+scale = Vector2(11.159998, 10.04)
 shape = SubResource("CircleShape2D_gb3uf")
 
 [node name="EnemyStateMachine" type="Node" parent="."]
