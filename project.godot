@@ -11,15 +11,13 @@ config_version=5
 [application]
 
 config/name="game"
-run/main_scene="uid://cvwrfokt5v8ue"
-config/features=PackedStringArray("4.5", "Forward Plus")
+run/main_scene="res://tests/scenes/mage_test.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 LevelManager="*res://00_Globals/GlobalsLevelManager.gd"
-PlayerHur="*res://GUI/player_hud/player_hud.tscn"
-PlayerManager="*res://00_Globals/globlals_player_manager.gd"
 
 [display]
 
@@ -78,3 +76,5 @@ attack={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
