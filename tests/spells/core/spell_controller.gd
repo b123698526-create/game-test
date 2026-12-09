@@ -8,15 +8,26 @@ signal cast_requested(origin: Vector2, direction: Vector2)
 var remaining: float = 0.0
 var flash: float = 0.0
 var aim: Vector2 = Vector2.RIGHT
+var last_fire: int = 0
 
 func _physics_process(delta: float) -> void:
 	remaining = maxf(0.0, remaining - delta)
 	flash = maxf(0.0, flash - delta)
 	var offset := get_global_mouse_position() - global_position
+	var fire := Input.is_action_just_pressed("attack")
+	if OS.has_feature("web"):
+		var touch = JavaScriptBridge.get_interface("gameTouch")
+		if touch != null:
+			if bool(touch.aiming):
+				var point := Vector2(float(touch.aimX), float(touch.aimY)) * get_viewport_rect().size
+				offset = get_canvas_transform().affine_inverse() * point - global_position
+			var count := int(touch.fire)
+			fire = fire or count != last_fire
+			last_fire = count
 	if offset.length_squared() > 0.01:
 		aim = offset.normalized()
 	cast_point.position = aim * 18.0
-	if Input.is_action_just_pressed("attack") and remaining <= 0.0 and spell != null:
+	if fire and remaining <= 0.0 and spell != null:
 		remaining = float(spell.get("cooldown"))
 		flash = 0.15
 		cast_requested.emit(cast_point.global_position, aim)

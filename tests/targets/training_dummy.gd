@@ -33,3 +33,14 @@ func _update_display() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
 		reset_target()
+
+var last_reset: int = 0
+
+func _process(_delta: float) -> void:
+	if OS.has_feature("web"):
+		var touch = JavaScriptBridge.get_interface("gameTouch")
+		if touch != null:
+			var count := int(touch.reset)
+			if count != last_reset:
+				last_reset = count
+				reset_target()
