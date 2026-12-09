@@ -29,6 +29,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/web-build"
           godot --headless --export-release Web "$RUNNER_TEMP/web-build/index.html" 2>&1 | tee /tmp/export.log
           python3 tools/verify_web.py "$RUNNER_TEMP/web-build" /tmp/export.log
+          python3 tools/build_hub.py "$RUNNER_TEMP/web-build"
+          python3 tools/verify_touch.py "$RUNNER_TEMP/web-build"
       - uses: actions/upload-artifact@v4
         with:
           name: web-preview
