@@ -2,6 +2,7 @@
 import pathlib,json,hashlib,sys,re,shutil
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 from web_shell import adapt,install
+from version_catalog import enrich
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def render(template,record,site,webroot=None):
     site=pathlib.Path(site).resolve()
@@ -45,7 +46,16 @@ def render(template,record,site,webroot=None):
             path=(site/e["href"]).resolve()
             assert site in path.parents and path.is_file() and sha(path.parent/"index.pck")==e["pck"]
     versions.insert(0,{"version":version,"commit":data["commit"],"entries":entries,"web_files":web_files})
-    catalog={"versions":versions,"assets":assets}
+    labels_path=pathlib.Path(template).resolve().parent/"version-labels.json"
+    labels=json.loads(labels_path.read_text(encoding="utf-8")) if labels_path.exists() else {}
+    # Preserve independently assigned labels on a repeated render of the same source.
+    old={e["version_id"]:e for v in previous for e in v["entries"] if "version_id" in e}
+    for e in entries:
+        key=e["id"]+"@"+data["commit"]
+        if key in old:
+            for k in ("display_version","related_versions"):
+                if k in old[key]:e[k]=old[key][k]
+    catalog=enrich({"versions":versions,"assets":assets},labels)
     catalog_path.write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
     raw=json.dumps(catalog,ensure_ascii=False).replace("<","\\u003c")
     html=pathlib.Path(template).read_text(encoding="utf-8").replace("{{CATALOG}}",raw)

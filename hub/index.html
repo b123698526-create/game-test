@@ -36,7 +36,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <dialog id="image-preview" aria-labelledby="preview-name"><div class="preview-header"><strong id="preview-name"></strong><button id="preview-close" type="button" aria-label="關閉圖片預覽">關閉</button></div><img id="preview-image" alt=""></dialog></article></main>
 <script type="application/json" id="catalog">{{CATALOG}}</script><script>
 const data=JSON.parse(document.getElementById("catalog").textContent),$=id=>document.getElementById(id),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
-const displayVersion=v=>v.commit==="b14244942ba26b4d7856f6c09c7300aaf3ddf2e2"?"1.0 demo":v.version;
+const displayVersion=(v,e)=>e?.display_version||v.display_version||v.version;
+const versionIndex=new Map(data.versions.flatMap(v=>v.entries.map(e=>[e.version_id,{v,e}])));
 const names={rpg:"Natrubris",mage:"法師系統",spell:"戰士／法術系統",skeleton:"骨架動畫系統"};
 const paths={game:"M6 7h12c3 0 5 3 5 7s-2 5-4 3l-3-3H8l-3 3c-2 2-4 1-4-3s2-7 5-7z M7 9v5 M4.5 11.5h5 M17 10h.01 M20 13h.01",flask:"M9 3h6 M10 3v7l-5 9q-1 2 1 2h12q2 0 1-2l-5-9V3 M8 15h8",chevron:"m9 5 7 7-7 7",info:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 11v6 M12 7h.01"};
 function icon(k){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.8");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");p.setAttribute("d",paths[k]);s.append(p);if(k==="chevron")s.classList.add("chevron");return s}
@@ -44,21 +45,22 @@ function entry(v,e,hero=false,history=false){
  const card=node("div",undefined,hero?"entry-card hero-card":"entry-card");card.dataset.card=e.id;
  const a=node("a",undefined,hero?"hero":"test-row");a.href=e.href;a.dataset.entry=e.id;
  const label=names[e.id]||e.title;
- const title=node("div",undefined,"text");title.append(node("strong",label),node("small",displayVersion(v)));
+ const title=node("div",undefined,"text");title.append(node("strong",label),node("small",displayVersion(v,e)));
  if(hero)a.append(icon("game"),title);
  else a.append(icon("flask"),title,icon("chevron"));
  const details=node("details",undefined,"entry-source"),summary=node("summary"),info=node("dl",undefined,"source-info");
- summary.setAttribute("aria-label",label+" "+displayVersion(v)+" 版本與來源");summary.title="版本與來源";summary.append(icon("info"));
- for(const [k,value,code] of [["版本",displayVersion(v),false],["內部版本",v.version,false],["場景來源",e.scene,false],["Git Commit",v.commit,true],["驗證",e.verification,false],["PCK SHA-256",e.pck,true],["Web 外殼 SHA-256",e.web_shell_sha256,true],["原始外殼 SHA-256",e.base_shell_sha256,true]]){
+ summary.setAttribute("aria-label",label+" "+displayVersion(v,e)+" 版本與來源");summary.title="版本與來源";summary.append(icon("info"));
+ for(const [k,value,code] of [["版本",displayVersion(v,e),false],["內部版本",v.version,false],["功能版本識別",e.version_id,true],["場景來源",e.scene,false],["Git Commit",e.source_commit||v.commit,true],["驗證",e.verification,false],["PCK SHA-256",e.pck,true],["Web 外殼 SHA-256",e.web_shell_sha256,true],["原始外殼 SHA-256",e.base_shell_sha256,true]]){
   if(!value)continue;const dd=node("dd");dd.append(node(code?"code":"span",value));info.append(node("dt",k),dd)
  }
+ for(const rel of e.related_versions||[]){const target=versionIndex.get(rel.version_id);if(!target)continue;const dd=node("dd");dd.append(node("span",(names[target.e.id]||target.e.title)+" · "+displayVersion(target.v,target.e)),node("code"," "+rel.version_id));info.append(node("dt",rel.relation==="integrated"?"已整合版本":"同來源測試版本"),dd)}
  details.append(summary,info);card.append(a,details);return card
 }
 let selected=data.versions[0]?.version;
 for(const v of data.versions){const b=node("button",displayVersion(v));b.dataset.version=v.version;b.onclick=()=>{selected=v.version;renderVersion()};$("version").append(b)}
 const features=new Map();for(const v of data.versions)for(const e of v.entries)if(e.id!=="rpg"&&e.href)features.set(e.id,names[e.id]||e.title);
 for(const [id,title] of features){const o=node("option",title);o.value=id;$("feature").append(o)}
-function renderVersion(){const v=data.versions.find(v=>v.version===selected),root=$("version-content");root.replaceChildren();for(const b of $("version").children)b.setAttribute("aria-pressed",String(b.dataset.version===selected));if(!v)return;const rpg=v.entries.find(e=>e.id==="rpg"&&e.href);if(rpg)root.append(entry(v,rpg,true));else root.append(node("p","完整遊戲尚未通過驗證。","muted"));root.append(node("h2","此版本的功能測試"));for(const e of v.entries)if(e.id!=="rpg"&&e.href)root.append(entry(v,e))}
+function renderVersion(){const v=data.versions.find(v=>v.version===selected),root=$("version-content");root.replaceChildren();for(const b of $("version").children)b.setAttribute("aria-pressed",String(b.dataset.version===selected));if(!v)return;const rpg=v.entries.find(e=>e.id==="rpg"&&e.href);if(rpg)root.append(entry(v,rpg,true));else root.append(node("p","此來源版本未包含完整遊戲入口。","muted"));root.append(node("h2","此版本的功能測試"));for(const e of v.entries)if(e.id!=="rpg"&&e.href)root.append(entry(v,e))}
 function renderFeature(){const root=$("feature-content"),id=$("feature").value;root.replaceChildren(node("h2",(features.get(id)||"功能")+"的歷史版本"));for(const v of data.versions)for(const e of v.entries)if(e.id===id&&e.href)root.append(entry(v,e,false,true))}
 function mode(feature){$("version-view").hidden=feature;$("feature-view").hidden=!feature;$("by-version").setAttribute("aria-pressed",String(!feature));$("by-feature").setAttribute("aria-pressed",String(feature));feature?renderFeature():renderVersion()}
 $("by-version").onclick=()=>mode(false);$("by-feature").onclick=()=>mode(true);$("feature").onchange=renderFeature;renderVersion();
