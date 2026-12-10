@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://cvwrfokt5v8ue"]
+
+[ext_resource type="Script" uid="uid://elgipdg5f3be" path="res://Leves/scripts/level.gd" id="1_threo"]
+[ext_resource type="PackedScene" uid="uid://w35gi24j4y64" path="res://Tile Mape/map.tscn" id="2_s2wwn"]
+[ext_resource type="PackedScene" uid="uid://st3q3xf4at6d" path="res://Tile Mape/map2.tscn" id="3_bia53"]
+[ext_resource type="PackedScene" uid="uid://vdvqelexo46t" path="res://Tile Mape/map3.tscn" id="4_ta15a"]
+[ext_resource type="PackedScene" uid="uid://ih4sauddv2wp" path="res://Tile Mape/map4.tscn" id="5_3px5j"]
+[ext_resource type="PackedScene" uid="uid://c4rfcpktpxil4" path="res://Tile Mape/map5.tscn" id="7_bia53"]
+
+[node name="Playground" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_threo")
+
+[node name="Maps" type="Node2D" parent="."]
+
+[node name="Map" parent="Maps" instance=ExtResource("2_s2wwn")]
+visible = false
+is_start_map = true
+map_id = null
+camera_bounds_layer_path = null
+player_bounds_layer_path = null
+camera_bounds_padding = null
+player_padding = null
+
+[node name="Map2" parent="Maps" instance=ExtResource("3_bia53")]
+visible = false
+is_start_map = null
+map_id = null
+camera_bounds_layer_path = null
+player_bounds_layer_path = null
+camera_bounds_padding = null
+player_padding = null
+
+[node name="Map3" parent="Maps" instance=ExtResource("4_ta15a")]
+visible = false
+is_start_map = null
+map_id = null
+camera_bounds_layer_path = null
+player_bounds_layer_path = null
+camera_bounds_padding = null
+player_padding = null
+
+[node name="Map4" parent="Maps" instance=ExtResource("5_3px5j")]
+visible = false
+is_start_map = null
+map_id = null
+camera_bounds_layer_path = null
+player_bounds_layer_path = null
+camera_bounds_padding = null
+player_padding = null
+
+[node name="Map5" parent="Maps" instance=ExtResource("7_bia53")]
+visible = false
+is_start_map = null
+map_id = null
+camera_bounds_layer_path = null
+player_bounds_layer_path = null
+camera_bounds_padding = null
+player_padding = null
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+visible = false
+energy = 16.0

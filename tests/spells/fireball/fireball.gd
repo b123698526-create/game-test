@@ -1,4 +1,4 @@
-extends HurtBox
+extends HitBox
 
 var direction: Vector2 = Vector2.RIGHT
 var speed: float = 180.0
@@ -21,8 +21,7 @@ func _on_wall(_body: Node2D) -> void:
 	queue_free()
 
 func _on_target(area: Area2D) -> void:
-	if area is HitBox:
-		area.Take_Damage(self)
+	if area is HurtBox:
 		queue_free()
 
 func _draw() -> void:

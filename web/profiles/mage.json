@@ -1,0 +1,26 @@
+{
+  "id": "mage",
+  "aim": true,
+  "controls": [
+    {
+      "id": "fire",
+      "label": "施法",
+      "name": "施法",
+      "kind": "counter",
+      "value": "fire",
+      "group": "action"
+    },
+    {
+      "id": "reset",
+      "label": "重置",
+      "name": "重置目標",
+      "kind": "counter",
+      "value": "reset",
+      "group": "action"
+    }
+  ],
+  "joystick": {
+    "kind": "analog",
+    "deadzone": 0.15
+  }
+}

@@ -1,3 +1,53 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Development Hub</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#202532;font:16px/1.6 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:32px}header,section{background:white;border:1px solid #e1e4eb;border-radius:16px;padding:24px;margin:18px 0}h1{margin:0}h2{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}details{background:#f0f1fa;border-radius:10px;min-width:0}summary{cursor:pointer;padding:20px;font-weight:700}small{display:block;color:#60677b;font-weight:400}.content{padding:0 18px 18px;overflow:auto;max-height:420px;overflow-wrap:anywhere}td{padding:6px;border-bottom:1px solid #ddd;font-size:13px}a{color:#174a99}.play{display:inline-block;background:#253e8c;color:white;padding:12px 20px;border-radius:8px;text-decoration:none}li{font-size:14px} .flow{text-align:center;padding:12px;background:#f0f1fa;border-radius:8px}
-.edge{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0;font-size:12px}.edge span{background:white;border:1px solid #ccd2e0;border-radius:6px;padding:8px;overflow-wrap:anywhere}.edge b{color:#253e8c}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.gallery figure{margin:0;padding:8px;background:white;border-radius:8px}.gallery img{width:100%;height:140px;object-fit:contain;image-rendering:pixelated}.gallery audio{width:100%}.gallery figcaption{overflow-wrap:anywhere;font-size:13px}@media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}header,section{padding:16px}}</style><main><header><small>TEAM DEVELOPMENT / {{VERSION}}</small><h1>Game Development Hub</h1><p>遊戲試玩與實際遊戲素材。</p><p><a class="play" href="play/index.html">法師試玩</a> <a href="https://github.com/b123698526-create/game-test/tree/feature/web-preview">GitHub</a></p></header>{{CONTENT}}</main></html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Development Hub</title>
+<style>
+:root{color-scheme:light;--ink:#22242b;--muted:#777b88;--line:#e8e8ed;--soft:#f2f1f8}*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:790px;margin:22px auto;padding:0 18px 32px}.hub{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px}h1{font-size:clamp(23px,5vw,28px);line-height:1.25;margin:0 0 16px;font-weight:700}h2{font-size:15px;margin:12px 0 2px}button,select{font:inherit;color:inherit}button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--muted);font-size:13px}button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}.modes,.versions{display:flex;gap:4px;flex-wrap:wrap}.modes{margin-bottom:12px}.versions{margin:8px 0 14px}.versions button{overflow-wrap:anywhere;max-width:100%}.muted,small,label{color:var(--muted);font-size:13px}select{width:100%;border:1px solid var(--line);border-radius:999px;background:white;padding:10px 12px;margin:8px 0 12px}a{color:inherit;text-decoration:none} .entry-card{position:relative;border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;background:#fff}
+.entry-card.hero-card{background:var(--soft);margin:0 0 12px}
+.hero,.test-row{display:flex;position:relative;align-items:center;gap:10px;width:100%;padding:12px 62px 12px 12px;min-width:0;min-height:70px}
+.hero{flex-direction:column;justify-content:center;gap:4px;min-height:126px;text-align:center;padding:16px 62px 16px 12px}
+.hero strong{font-size:22px}.hero svg{width:30px;height:30px;flex:none}
+.test-row svg{width:19px;height:19px;color:#666978;flex:none}.test-row .text{flex:1;min-width:0}.test-row strong,.test-row small{display:block}.test-row .chevron{width:16px}
+.entry-card small{overflow-wrap:anywhere}.hero:hover,.test-row:hover{background:#eeedf5}
+.entry-card .entry-source{margin:0;font-size:12px;color:var(--muted)}
+.entry-source summary{position:absolute;right:8px;top:12px;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;list-style:none;cursor:pointer}
+.hero-card .entry-source summary{top:12px}.entry-source summary::-webkit-details-marker{display:none}.entry-source summary svg{width:20px;height:20px;pointer-events:none}
+.entry-source[open] summary,.entry-source summary:hover{background:var(--soft);color:var(--ink)}
+.entry-source .source-info{margin:0;padding:12px 14px;border-top:1px solid var(--line);text-align:left;background:#fafafa}
+.source-info dt{font-weight:600;margin-top:6px}.source-info dd{margin:0;overflow-wrap:anywhere}.source-info code{font-size:11px}
+.hero:focus-visible,.test-row:focus-visible,button:focus-visible,.entry-source summary:focus-visible{outline:2px solid #8584a8;outline-offset:-3px}
+footer{margin-top:18px;color:var(--muted);font-size:12px}details{margin-top:12px;font-size:13px;color:var(--muted)}summary{cursor:pointer}code{overflow-wrap:anywhere;word-break:break-all}.source-row{margin:8px 0}.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}.assets figure{margin:0;border:1px solid var(--line);padding:8px;border-radius:8px}.assets img{width:100%;height:90px;object-fit:contain;image-rendering:pixelated}.assets audio{width:100%}.assets figcaption{overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:440px){main{margin:12px auto;padding:0 10px 24px}.hub{padding:16px 14px}}
+</style></head><body><main><article class="hub"><h1>Game Development Hub</h1>
+<nav class="modes" aria-label="瀏覽模式"><button id="by-version" aria-pressed="true">依版本瀏覽</button><button id="by-feature" aria-pressed="false">依功能瀏覽</button></nav>
+<section id="version-view"><label>選擇完整遊戲版本</label><div id="version" class="versions"></div><div id="version-content"></div></section>
+<section id="feature-view" hidden><label for="feature">選擇功能系統</label><select id="feature"></select><div id="feature-content"></div></section>
+<footer>本機候選版本，尚未公開發布。</footer>
+<details id="asset-section"><summary>既有展示素材</summary><div id="assets" class="assets"></div></details></article></main>
+<script type="application/json" id="catalog">{{CATALOG}}</script><script>
+const data=JSON.parse(document.getElementById("catalog").textContent),$=id=>document.getElementById(id),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const names={rpg:"RPG 完整遊戲",mage:"法師系統",spell:"戰士／法術系統",skeleton:"骨架動畫系統"};
+const paths={game:"M6 7h12c3 0 5 3 5 7s-2 5-4 3l-3-3H8l-3 3c-2 2-4 1-4-3s2-7 5-7z M7 9v5 M4.5 11.5h5 M17 10h.01 M20 13h.01",flask:"M9 3h6 M10 3v7l-5 9q-1 2 1 2h12q2 0 1-2l-5-9V3 M8 15h8",chevron:"m9 5 7 7-7 7",info:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 11v6 M12 7h.01"};
+function icon(k){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.8");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");p.setAttribute("d",paths[k]);s.append(p);if(k==="chevron")s.classList.add("chevron");return s}
+function entry(v,e,hero=false,history=false){
+ const card=node("div",undefined,hero?"entry-card hero-card":"entry-card");card.dataset.card=e.id;
+ const a=node("a",undefined,hero?"hero":"test-row");a.href=e.href;a.dataset.entry=e.id;
+ const label=names[e.id]||e.title;
+ const title=node("div",undefined,"text");title.append(node("strong",label),node("small",v.version));
+ if(hero)a.append(icon("game"),title);
+ else a.append(icon("flask"),title,icon("chevron"));
+ const details=node("details",undefined,"entry-source"),summary=node("summary"),info=node("dl",undefined,"source-info");
+ summary.setAttribute("aria-label",label+" "+v.version+" 版本與來源");summary.title="版本與來源";summary.append(icon("info"));
+ for(const [k,value,code] of [["版本",v.version,false],["場景來源",e.scene,false],["Git Commit",v.commit,true],["驗證",e.verification,false],["PCK SHA-256",e.pck,true],["Web 外殼 SHA-256",e.web_shell_sha256,true],["原始外殼 SHA-256",e.base_shell_sha256,true]]){
+  if(!value)continue;const dd=node("dd");dd.append(node(code?"code":"span",value));info.append(node("dt",k),dd)
+ }
+ details.append(summary,info);card.append(a,details);return card
+}
+let selected=data.versions[0]?.version;
+for(const v of data.versions){const b=node("button",v.version);b.dataset.version=v.version;b.onclick=()=>{selected=v.version;renderVersion()};$("version").append(b)}
+const features=new Map();for(const v of data.versions)for(const e of v.entries)if(e.id!=="rpg"&&e.href)features.set(e.id,names[e.id]||e.title);
+for(const [id,title] of features){const o=node("option",title);o.value=id;$("feature").append(o)}
+function renderVersion(){const v=data.versions.find(v=>v.version===selected),root=$("version-content");root.replaceChildren();for(const b of $("version").children)b.setAttribute("aria-pressed",String(b.dataset.version===selected));if(!v)return;const rpg=v.entries.find(e=>e.id==="rpg"&&e.href);if(rpg)root.append(entry(v,rpg,true));else root.append(node("p","完整遊戲尚未通過驗證。","muted"));root.append(node("h2","此版本的功能測試"));for(const e of v.entries)if(e.id!=="rpg"&&e.href)root.append(entry(v,e))}
+function renderFeature(){const root=$("feature-content"),id=$("feature").value;root.replaceChildren(node("h2",(features.get(id)||"功能")+"的歷史版本"));for(const v of data.versions)for(const e of v.entries)if(e.id===id&&e.href)root.append(entry(v,e,false,true))}
+function mode(feature){$("version-view").hidden=feature;$("feature-view").hidden=!feature;$("by-version").setAttribute("aria-pressed",String(!feature));$("by-feature").setAttribute("aria-pressed",String(feature));feature?renderFeature():renderVersion()}
+$("by-version").onclick=()=>mode(false);$("by-feature").onclick=()=>mode(true);$("feature").onchange=renderFeature;renderVersion();
+for(const a of data.assets){const fig=node("figure"),el=node(a.type==="audio"?"audio":"img");el.src=a.href;if(a.type==="audio")el.controls=true;else{el.alt=a.name;el.loading="lazy"}fig.append(el,node("figcaption",a.name));$("assets").append(fig)}
+</script></body></html>

@@ -5,42 +5,24 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 jobs:
-  build:
+  verify:
+    if: github.ref == 'refs/heads/feature/web-preview'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Godot 4.5 and templates
-        run: |
-          set -euo pipefail
-          base=https://github.com/godotengine/godot/releases/download/4.5-stable
-          curl -fL --retry 3 "$base/Godot_v4.5-stable_linux.x86_64.zip" -o /tmp/godot.zip
-          unzip -q /tmp/godot.zip -d /tmp/godot
-          sudo install /tmp/godot/Godot_v4.5-stable_linux.x86_64 /usr/local/bin/godot
-          curl -fL --retry 3 "$base/Godot_v4.5-stable_export_templates.tpz" -o /tmp/templates.zip
-          unzip -q /tmp/templates.zip -d /tmp/godot-templates
-          mkdir -p "$HOME/.local/share/godot/export_templates"
-          mv /tmp/godot-templates/templates "$HOME/.local/share/godot/export_templates/4.5.stable"
-      - name: Import and export
-        run: |
-          set -euo pipefail
-          godot --version
-          godot --headless --editor --import --quit 2>&1 | tee /tmp/import.log
-          mkdir -p "$RUNNER_TEMP/web-build"
-          godot --headless --export-release Web "$RUNNER_TEMP/web-build/index.html" 2>&1 | tee /tmp/export.log
-          python3 tools/verify_web.py "$RUNNER_TEMP/web-build" /tmp/export.log
-          python3 tools/build_hub.py "$RUNNER_TEMP/web-build"
-          python3 tools/verify_touch.py "$RUNNER_TEMP/web-build"
-      - uses: actions/upload-artifact@v4
         with:
-          name: web-preview
-          path: ${{ runner.temp }}/web-build/
-          if-no-files-found: error
+          fetch-depth: 0
+      - name: Verify approved version and exact Web artifacts
+        run: python3 tools/verify_public_release.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ runner.temp }}/web-build/
+          path: pages/
   deploy:
-    needs: build
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -1,0 +1,54 @@
+{
+  "id": "spell",
+  "aim": false,
+  "controls": [
+    {
+      "id": "up",
+      "label": "▲",
+      "name": "上",
+      "kind": "key",
+      "value": "KeyW",
+      "group": "direction"
+    },
+    {
+      "id": "left",
+      "label": "◀",
+      "name": "左",
+      "kind": "key",
+      "value": "KeyA",
+      "group": "direction"
+    },
+    {
+      "id": "down",
+      "label": "▼",
+      "name": "下",
+      "kind": "key",
+      "value": "KeyS",
+      "group": "direction"
+    },
+    {
+      "id": "right",
+      "label": "▶",
+      "name": "右",
+      "kind": "key",
+      "value": "KeyD",
+      "group": "direction"
+    },
+    {
+      "id": "attack",
+      "label": "攻擊",
+      "name": "攻擊",
+      "kind": "key",
+      "value": "KeyZ",
+      "group": "action"
+    },
+    {
+      "id": "reset",
+      "label": "重置",
+      "name": "重置目標",
+      "kind": "counter",
+      "value": "reset",
+      "group": "action"
+    }
+  ]
+}

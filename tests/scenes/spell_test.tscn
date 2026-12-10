@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dv83ro2c4dnhm"]
 
-[ext_resource type="PackedScene" path="res://Player/Spripes/player.tscn" id="1_ydy7x"]
+[ext_resource type="PackedScene" uid="uid://d0arotb3r1h37" path="res://Player/spripes/Warrior.tscn" id="1_ydy7x"]
 [ext_resource type="PackedScene" uid="uid://bae8s3qivbrwf" path="res://tests/targets/training_dummy.tscn" id="2_dummy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cbmuc"]

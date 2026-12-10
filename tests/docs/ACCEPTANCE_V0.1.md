@@ -18,6 +18,3 @@ spell_test、mage_test、skeleton_test 均 Exit 0，輸出未見 ERROR 或 WARNI
 
 ## 交付限制
 目前工作樹含既有未提交修整及測試檔案；tests 尚未提交。此次僅準備文件與驗證，未發布、未 Push、未合併 main。團隊取得版本前需確認交付分支與提交範圍，避免混入其他修整。
-## 獨立 GitHub 交付分支
-基於 main b443075，僅提交 tests。戰士場景使用 main 原有 player.tscn；假人使用 main 的 HitBox 接收傷害，炎球繼承 HurtBox 提供傷害。未修改正式共用程式。
-三場景各 120 幀啟動無錯誤；實際炎球碰撞 30→25 HP，模擬近戰碰撞 30→27 HP，重置 30 HP。完整戰士操作尚需在交付分支人工確認。首次 editor import 曾出現 changed signal 錯誤，來源未確認。

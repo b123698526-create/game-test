@@ -1,43 +1,57 @@
-class_name EnemyStateWander extends EnemyState
+class_name EnemyStateWander
+extends EnemyState
 
-@export var anim_name : String = "walk"
-@export var wander_speed : float = 20
 
-@export_category("AI")
-@export var state_animation_durtion : float = 0.5
-@export var state_cycles_min : int = 1
-@export var state_cycles_mix : int = 3
-@export var next_state : EnemyState
+@export var anim_name: String = "wander"
+@export var wander_speed: float = 30.0
+@export var wander_time_min: float = 1.0
+@export var wander_time_max: float = 2.0
 
-var _timer : float = 0.0
-var _direction :Vector2
-func init() -> void:
-	if next_state == null or next_state == self:
-		next_state = state_machine.get_node_or_null("Idle") as EnemyState
 
-func _ready() -> void:# 基類初始化暫不處理
-	pass # 佔位以便子類覆寫
+var _direction: Vector2 = Vector2.ZERO
+var _timer: float = 0.0
 
-func enter() -> void:# 狀態進入時的掛鉤
-	_timer = randi_range(state_cycles_min,state_cycles_mix) * state_animation_durtion
-	var  rand = randi_range( 0 , 3 )
-	_direction = enemy.DIR_4[ rand ]
+
+func enter() -> void:
+	print("ENTER WANDER")
+	pick_new_direction()
+
+
+func exit() -> void:
+	print("EXIT WANDER")
+	enemy.velocity = Vector2.ZERO
+
+
+func process(delta: float) -> EnemyState:
+	if enemy.player_detected and is_instance_valid(enemy.player):
+		var chase_state := get_node_or_null("../chase") as EnemyState
+		if chase_state != null:
+			return chase_state
+
+	_timer -= delta
+
+	if _timer <= 0.0:
+		pick_new_direction()
+
+	return null
+
+
+func physics(_delta: float) -> EnemyState:
 	enemy.velocity = _direction * wander_speed
 	enemy.set_direction(_direction)
 	enemy.update_animation(anim_name)
-	pass# 留空供子類實現
-	
+	enemy.move_and_slide()
 
-func exit() -> void: # 狀態退出時的掛鉤
-	pass# 留空供子類實現
+	return null
 
-func process(_delta : float) -> EnemyState:# 每幀更新，可返回要切換的狀態
-	_timer -= _delta
-	
-	if _timer <= 0:
-		return next_state
-	return null# 預設不切換狀態
 
-func physics(_delta : float) -> EnemyState:# 物理幀更新，可返回要切換的狀態
-	return null# 預設不切換狀態
-	
+func pick_new_direction() -> void:
+	var rand_index: int = randi_range(0, enemy.DIR_4.size() - 1)
+
+	_direction = enemy.DIR_4[rand_index]
+	_timer = randf_range(wander_time_min, wander_time_max)
+
+	print("SLIME WANDER DIR: ", _direction)
+
+	enemy.set_direction(_direction)
+	enemy.update_animation(anim_name)

@@ -24,7 +24,7 @@
 開啟 skeleton_test，選 AnimationPlayer 查看 idle、walk、cast。Skeleton2D 有 Torso、Head、ArmL/R、ForearmL/R、LegL/R 共八骨骼。每個骨骼的 Part 是 Polygon2D 色塊，可在獨立副本換成 Sprite2D。保留關節位置與父子關係；末端骨骼關閉 auto_calculate_length_and_angle。先交付一方向的透明 PNG 拆件及分層原稿，統一像素密度、關節重疊與命名，武器獨立。正式尺寸與方向數需團隊確認。此測試是剛性拆件，未實作權重變形或接入戰鬥。
 
 ## 程式
-共用法術資料與控制器在 spells/core；投射物在 spells/fireball；角色在 characters/mage；假人在 targets。現有 HitBox/HurtBox 位於 GeneralNods，交付分支炎球繼承 HurtBox，假人以 HitBox 的 damaged 訊號接收傷害。不要直接改共用碰撞規則以迎合單一測試。先在 F6 獨立驗證，再評估正式整合。
+共用法術資料與控制器在 spells/core；投射物在 spells/fireball；角色在 characters/mage；假人在 targets。現有 HitBox/HurtBox 位於 GeneralNods，炎球沿用其 damaged 訊號。不要直接改共用碰撞規則以迎合單一測試。先在 F6 獨立驗證，再評估正式整合。
 
 ## 世界觀與敘事
 可先使用測試場景理解技能呈現與節奏；正式技能規則、故事、名稱與效果由相關設計負責人確認，不以測試數值取代正式設定。

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "versions": [
+    {
+      "commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+      "entries": [
+        {
+          "id": "rpg",
+          "title": "RPG 完整遊戲",
+          "scene": "res://Playground.tscn",
+          "status": "exported",
+          "native_exit": 0,
+          "native_errors": [],
+          "export_exit": 0,
+          "export_errors": [],
+          "export_note": "First export emitted changed signal; second identical-config export clean. Root cause unresolved.",
+          "artifact_dir": "rpg-recheck",
+          "files": {
+            "index.apple-touch-icon.png": "3b26f608cccdebe8006a7309a1da219cafa5e29304055bed7b8eb8a3b6825938",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "f2b37218d6a12489bf4ec3b55cd367d4929098a2289a7802c57a1ad8bc26d3c2",
+            "index.icon.png": "0f7988acc72fcb26c666c5cf10f3aebbfc0ac73ad2322c73ea832ea5f7f3cf8f",
+            "index.js": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f",
+            "index.pck": "ea7d40b82952d3100e78d77460953da51ce702fd0a2f087e30d6405ac54f26eb",
+            "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+            "index.wasm": "1cee4c470d1fea06f7f3fbd22a563ffd0f1a55b54596b33cb9b695021ae476b0"
+          },
+          "browser_pass": true
+        },
+        {
+          "id": "mage",
+          "title": "法師測試",
+          "scene": "res://tests/scenes/mage_test.tscn",
+          "touch": true,
+          "status": "exported",
+          "native_exit": 0,
+          "native_errors": [],
+          "export_exit": 0,
+          "export_errors": [],
+          "files": {
+            "index.apple-touch-icon.png": "3b26f608cccdebe8006a7309a1da219cafa5e29304055bed7b8eb8a3b6825938",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "69156bde065830a456d0e9940db0c1db73ed6cac553ff1ba6374976ad4d9b09f",
+            "index.icon.png": "0f7988acc72fcb26c666c5cf10f3aebbfc0ac73ad2322c73ea832ea5f7f3cf8f",
+            "index.js": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f",
+            "index.pck": "193dc850a4e63cd5449e1f4e35e5d79f091cf87badf8193f5bb3b0861dea9985",
+            "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+            "index.wasm": "1cee4c470d1fea06f7f3fbd22a563ffd0f1a55b54596b33cb9b695021ae476b0"
+          },
+          "artifact_dir": "mage",
+          "browser_pass": true
+        },
+        {
+          "id": "spell",
+          "title": "法術測試",
+          "scene": "res://tests/scenes/spell_test.tscn",
+          "status": "exported",
+          "native_exit": 0,
+          "native_errors": [],
+          "export_exit": 0,
+          "export_errors": [],
+          "files": {
+            "index.apple-touch-icon.png": "3b26f608cccdebe8006a7309a1da219cafa5e29304055bed7b8eb8a3b6825938",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "0780343376bb97b821242685a8dc6159c1b6073a2446fcd7643adbdad8dcbb5c",
+            "index.icon.png": "0f7988acc72fcb26c666c5cf10f3aebbfc0ac73ad2322c73ea832ea5f7f3cf8f",
+            "index.js": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f",
+            "index.pck": "717a05e8a0440d3826c899c5009b2798d91a1475201cb933660251534e0e58fa",
+            "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+            "index.wasm": "1cee4c470d1fea06f7f3fbd22a563ffd0f1a55b54596b33cb9b695021ae476b0"
+          },
+          "artifact_dir": "spell",
+          "browser_pass": true
+        },
+        {
+          "id": "skeleton",
+          "title": "骨架動畫測試",
+          "scene": "res://tests/scenes/skeleton_test.tscn",
+          "status": "exported",
+          "native_exit": 0,
+          "native_errors": [],
+          "export_exit": 0,
+          "export_errors": [],
+          "files": {
+            "index.apple-touch-icon.png": "3b26f608cccdebe8006a7309a1da219cafa5e29304055bed7b8eb8a3b6825938",
+            "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+            "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+            "index.html": "64cb5cc0f08ea7b1a41032706dc809591e124126a3ae419d5f49a96c170b5a30",
+            "index.icon.png": "0f7988acc72fcb26c666c5cf10f3aebbfc0ac73ad2322c73ea832ea5f7f3cf8f",
+            "index.js": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f",
+            "index.pck": "acdcf102b6e0c160ab82565572fe649dbc6ac433efbbe7334b7b3d3c4d216d84",
+            "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+            "index.wasm": "1cee4c470d1fea06f7f3fbd22a563ffd0f1a55b54596b33cb9b695021ae476b0"
+          },
+          "artifact_dir": "skeleton",
+          "browser_pass": true
+        }
+      ],
+      "version": "unified-preview",
+      "import_exit": 0,
+      "import_errors": [],
+      "public_approved": false,
+      "adapter_commit": "175a3d30fee43fc4c2abdfcdad8cfd812d94dc50"
+    }
+  ]
+}

@@ -1,14 +1,18 @@
-class_name HurtBox extends Area2D # 傷害判定節點，繼承 Area2D
+class_name HurtBox
+extends Area2D
 
 
-@export var damage : int = 1 # 暴露傷害數值到 Inspector，預設 1 點
+signal damaged(hit_box: HitBox)
 
 
+func _ready() -> void:
+	monitoring = true
+	monitorable = true
 
-func _ready() -> void: # 場景進入時連接進入信號
-	area_entered.connect(AreaEntered) 
+	if not area_entered.is_connected(_on_area_entered):
+		area_entered.connect(_on_area_entered)
 
 
-func AreaEntered( a : Area2D ) -> void: # 處理進入區域的 Area2D
-	if a is HitBox : # 若進入者是 HitBox
-		a.Take_Damage( self ) # 調用 HitBox 的受擊邏輯，
+func _on_area_entered(area: Area2D) -> void:
+	if area is HitBox:
+		damaged.emit(area as HitBox)

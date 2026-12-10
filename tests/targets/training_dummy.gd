@@ -10,7 +10,7 @@ func _ready() -> void:
 	$HurtBox.damaged.connect(_on_damaged)
 	reset_target()
 
-func _on_damaged(hit_box: HurtBox) -> void:
+func _on_damaged(hit_box: HitBox) -> void:
 	take_damage(hit_box.damage)
 
 func take_damage(amount: int) -> void:

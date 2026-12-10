@@ -1,0 +1,24 @@
+{
+  "id": "rpg",
+  "aim": false,
+  "controls": [
+    {
+      "id": "attack",
+      "label": "攻擊",
+      "name": "攻擊",
+      "kind": "key",
+      "value": "KeyZ",
+      "group": "action"
+    }
+  ],
+  "joystick": {
+    "kind": "keys",
+    "deadzone": 0.15,
+    "keys": {
+      "up": "KeyW",
+      "down": "KeyS",
+      "left": "KeyA",
+      "right": "KeyD"
+    }
+  }
+}

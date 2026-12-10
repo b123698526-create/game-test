@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dcyc3u2xdqbjp"]
 
 [ext_resource type="Script" uid="uid://bytlt6m1o5bjp" path="res://Leves/scripts/player_spawn.gd" id="1_o7ad8"]
-[ext_resource type="Texture2D" uid="uid://dfqh72deo4l0c" path="res://Player/Spripes/PlayerSprite02.png" id="1_t5vbf"]
+[ext_resource type="Texture2D" uid="uid://dfqh72deo4l0c" path="res://Player/spripes/PlayerSprite02.png" id="1_t5vbf"]
 
 [node name="PlayerSpawn" type="Node2D"]
 script = ExtResource("1_o7ad8")

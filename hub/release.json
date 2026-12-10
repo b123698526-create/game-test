@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "version": "unified-preview",
+  "entries": [
+    {
+      "id": "rpg",
+      "title": "RPG 完整遊戲",
+      "scene": "res://Playground.tscn"
+    },
+    {
+      "id": "mage",
+      "title": "法師測試",
+      "scene": "res://tests/scenes/mage_test.tscn",
+      "touch": true
+    },
+    {
+      "id": "spell",
+      "title": "法術測試",
+      "scene": "res://tests/scenes/spell_test.tscn"
+    },
+    {
+      "id": "skeleton",
+      "title": "骨架動畫測試",
+      "scene": "res://tests/scenes/skeleton_test.tscn"
+    }
+  ]
+}

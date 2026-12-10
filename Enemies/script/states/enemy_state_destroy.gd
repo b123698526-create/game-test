@@ -1,55 +1,61 @@
-class_name EnemyStateDestroy extends EnemyState
+class_name EnemyStateDestroy
+extends EnemyState
 
-@export var anim_name : String = "destroy"
-@export var knockback_speed : float = 200.0
-@export var decelerate_speed : float = 10.0
 
-@export_category("AI")
+@export var anim_name: StringName = &"destroy_down"
+@export var destroy_duration: float = 0.6
+@export var remove_from_scene: bool = false
 
-var _damaged_position : Vector2
-var _direction : Vector2
 
+var _timer: float = 0.0
 
 
 func init() -> void:
-	enemy.enemy_destroyed.connect( _on_enemy_destroyed )
+	if enemy == null:
+		return
 
-	
-func _ready() -> void:# 基類初始化暫不處理
-	pass # 佔位以便子類覆寫
+	if not enemy.enemy_destroyed.is_connected(_on_enemy_destroyed):
+		enemy.enemy_destroyed.connect(_on_enemy_destroyed)
 
 
-func enter() -> void:# 狀態進入時的掛鉤
-	
+func enter() -> void:
+	print("ENTER DESTROY")
+
+	_timer = destroy_duration
+
+	enemy.velocity = Vector2.ZERO
 	enemy.invulnerable = true
-	_direction = enemy.global_position.direction_to(_damaged_position)
-	#捕捉PLAYER反向量
-	
-	enemy.velocity = _direction * -knockback_speed
-	enemy.set_direction(_direction)
-	
-	enemy.update_animation(anim_name)
-	enemy.animation_player.animation_finished.connect(_on_animation_finished)	
+	enemy.player = null
+	enemy.player_detected = false
+
+	if enemy.has_animation_by_name(anim_name):
+		enemy.play_animation_by_name(anim_name, true)
+	else:
+		push_warning(enemy.name + " 找不到死亡動畫：" + String(anim_name))
 
 
-func exit() -> void: # 狀態退出時的掛鉤
-	pass
+func process(delta: float) -> EnemyState:
+	_timer -= delta
+
+	if _timer <= 0.0:
+		if remove_from_scene:
+			enemy.queue_free()
+		else:
+			enemy.despawn()
+
+	return null
 
 
-func process(_delta : float) -> EnemyState:# 每幀更新，可返回要切換的狀態 
-	
-	enemy.velocity = enemy.velocity * decelerate_speed * _delta
-	return null# 預設不切換狀態
+func physics(_delta: float) -> EnemyState:
+	enemy.velocity = Vector2.ZERO
+	return null
 
 
-func physics(_delta : float) -> EnemyState:# 物理幀更新，可返回要切換的狀態
-	return null# 預設不切換狀態
+func _on_enemy_destroyed(_hit_box: HitBox) -> void:
+	if state_machine == null:
+		return
 
-	
-func _on_enemy_destroyed( hurt_box : HurtBox ) -> void:
-	_damaged_position = hurt_box.global_position
-	state_machine.change_state( self )
+	if state_machine.current_state == self:
+		return
 
-
-func _on_animation_finished( _a : String ) -> void :
-	enemy.queue_free()
+	state_machine.change_state(self)
