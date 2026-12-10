@@ -2,13 +2,13 @@
   "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
   "version": "preview-b14244942ba2",
   "web_files": {
-    "web/profiles/mage.json": "5b1a8b8c6c4fd9f0f9f481c735b15f0bbfc7238cf95f66f8484edf960f55db28",
-    "web/profiles/rpg.json": "acf26e9c02c7b424386548b7c35ee60b8436d6ff00d5e82dd9c80603fb14f737",
+    "web/profiles/mage.json": "aeac5348e68d8c664ba173c950bfa0f1405f81ec32e452e87ee6e50ee749ba74",
+    "web/profiles/rpg.json": "ef3d10e102fde023fc4881da50bab2d70889a359305b466ffce9e90c75c18233",
     "web/profiles/skeleton.json": "1c376960f5cd7d1e0e7ce586a7816b58974920d1d77e380679554998ff931ffb",
     "web/profiles/spell.json": "c5b40446edd7e730dcf22a14ffe47ebc1676e55d4cffe7382dc9cec64f97a1db",
-    "web/shared/input-adapter.js": "127af98760373192286ba8703b95f839bb71687950669bd88f4cbd3221be4c54",
-    "web/shared/touch-controls.css": "5b4e46412bdce3029bd00085cab655d09596c0c6abd6debae959831c5b39dbc3",
-    "web/shared/touch-controls.js": "67faea1969fb74cb329b737a3bcd345b24de7b053e017a94eedffff560c76795"
+    "web/shared/input-adapter.js": "be5726cab6c55a4a92afd66b3e0203364ad8ffa92f401c0bd72495896dc94496",
+    "web/shared/touch-controls.css": "a197469c444efaabe7338e656b678af702168f7d7d01060a9aa0177a0048ccb0",
+    "web/shared/touch-controls.js": "04902ef8c48ef42dcc877ab1137204cba5bf3e3d7eac162eed4d4fdac310e15d"
   },
   "shells": {
     "rpg": {
@@ -40,6 +40,9 @@
         "engine_started": true,
         "touch_profile_pass": true,
         "render_changed": true,
+        "portrait_geometry_pass": true,
+        "desktop_key_pass": true,
+        "joystick_pass": true,
         "console_errors": []
       },
       {
@@ -47,6 +50,9 @@
         "engine_started": true,
         "touch_profile_pass": true,
         "render_changed": true,
+        "portrait_geometry_pass": true,
+        "desktop_key_pass": true,
+        "joystick_pass": true,
         "console_errors": []
       },
       {
@@ -54,6 +60,9 @@
         "engine_started": true,
         "touch_profile_pass": true,
         "render_changed": true,
+        "portrait_geometry_pass": true,
+        "desktop_key_pass": true,
+        "joystick_pass": false,
         "console_errors": []
       },
       {
@@ -61,10 +70,15 @@
         "engine_started": true,
         "touch_profile_pass": true,
         "render_changed": true,
+        "portrait_geometry_pass": true,
+        "desktop_key_pass": true,
+        "joystick_pass": false,
         "console_errors": []
       }
     ]
   },
   "physical_device_verified": false,
-  "public_approved": false
+  "public_approved": false,
+  "adapter_migration": "circular joystick and inline source details",
+  "previous_adapter_commit": "b55a4610091a6b7beaaa291e5b38ecc9951198e4"
 }

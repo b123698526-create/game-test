@@ -3,38 +3,6 @@
   "aim": false,
   "controls": [
     {
-      "id": "up",
-      "label": "▲",
-      "name": "上",
-      "kind": "key",
-      "value": "KeyW",
-      "group": "direction"
-    },
-    {
-      "id": "left",
-      "label": "◀",
-      "name": "左",
-      "kind": "key",
-      "value": "KeyA",
-      "group": "direction"
-    },
-    {
-      "id": "down",
-      "label": "▼",
-      "name": "下",
-      "kind": "key",
-      "value": "KeyS",
-      "group": "direction"
-    },
-    {
-      "id": "right",
-      "label": "▶",
-      "name": "右",
-      "kind": "key",
-      "value": "KeyD",
-      "group": "direction"
-    },
-    {
       "id": "attack",
       "label": "攻擊",
       "name": "攻擊",
@@ -42,5 +10,15 @@
       "value": "KeyZ",
       "group": "action"
     }
-  ]
+  ],
+  "joystick": {
+    "kind": "keys",
+    "deadzone": 0.15,
+    "keys": {
+      "up": "KeyW",
+      "down": "KeyS",
+      "left": "KeyA",
+      "right": "KeyD"
+    }
+  }
 }

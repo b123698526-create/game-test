@@ -3,38 +3,6 @@
   "aim": true,
   "controls": [
     {
-      "id": "up",
-      "label": "▲",
-      "name": "上",
-      "kind": "move",
-      "value": "up",
-      "group": "direction"
-    },
-    {
-      "id": "left",
-      "label": "◀",
-      "name": "左",
-      "kind": "move",
-      "value": "left",
-      "group": "direction"
-    },
-    {
-      "id": "down",
-      "label": "▼",
-      "name": "下",
-      "kind": "move",
-      "value": "down",
-      "group": "direction"
-    },
-    {
-      "id": "right",
-      "label": "▶",
-      "name": "右",
-      "kind": "move",
-      "value": "right",
-      "group": "direction"
-    },
-    {
       "id": "fire",
       "label": "施法",
       "name": "施法",
@@ -50,5 +18,9 @@
       "value": "reset",
       "group": "action"
     }
-  ]
+  ],
+  "joystick": {
+    "kind": "analog",
+    "deadzone": 0.15
+  }
 }

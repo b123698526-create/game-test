@@ -8,3 +8,9 @@
 #touch-controls .action{padding:0 10px;min-height:48px}
 #touch-controls[data-visible="false"] .touch-pad,#touch-controls[data-visible="false"] .touch-actions{display:none}
 body>a#hub-home{position:fixed;top:8px;right:8px;z-index:2147483647}
+
+#touch-controls .joystick-pad{display:block}
+#touch-controls .joystick{position:relative;width:clamp(108px,25vw,144px);height:clamp(108px,25vw,144px);border-radius:50%;border:1px solid rgba(224,232,246,.66);background:rgba(30,42,61,.42);box-sizing:border-box;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touch-controls .joystick::before{content:"";position:absolute;inset:17%;border-radius:50%;border:1px solid rgba(224,232,246,.25);pointer-events:none}
+#touch-controls .joystick-knob{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;transform:translate(-50%,-50%);background:rgba(169,190,214,.75);border:1px solid rgba(235,242,255,.8);box-sizing:border-box;pointer-events:none}
+@media(max-height:360px){#touch-controls .joystick{width:108px;height:108px}}

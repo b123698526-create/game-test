@@ -14,3 +14,5 @@ shell; render_release_hub applies the external adapter. Historical inline
 exports are accepted as input and stripped by web_shell.adapt.
 To change a published historical adapter, use an explicit reviewed migration;
 normal rendering refuses to overwrite different version-scoped adapter assets.
+
+RPG and Mage use a circular joystick. Mage receives analog axes via gameTouch; RPG maps the stick to existing WASD actions with deadzone and hysteresis, preserving the game payload. Spell retains directional buttons; skeleton retains animation buttons. The current local release is an explicitly approved adapter migration, not a new game version.
