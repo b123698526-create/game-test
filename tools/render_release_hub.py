@@ -25,7 +25,17 @@ def render(template,record,site):
     for p in sorted((site/"assets").rglob("*")):
         if p.is_file() and p.suffix.lower() in (".png",".wav"):
             assets.append({"href":p.relative_to(site).as_posix(),"name":p.name,"type":"audio" if p.suffix.lower()==".wav" else "image"})
-    catalog={"versions":[{"version":version,"commit":data["commit"],"entries":entries}],"assets":assets}
+    catalog_path=site/"versions.json"
+    previous=json.loads(catalog_path.read_text(encoding="utf-8"))["versions"] if catalog_path.exists() else []
+    versions=[v for v in previous if v["commit"]!=data["commit"]]
+    for v in versions:
+        assert re.fullmatch(r"[0-9a-f]{40}",v["commit"])
+        for e in v["entries"]:
+            path=(site/e["href"]).resolve()
+            assert site in path.parents and path.is_file() and sha(path.parent/"index.pck")==e["pck"]
+    versions.insert(0,{"version":version,"commit":data["commit"],"entries":entries})
+    catalog={"versions":versions,"assets":assets}
+    catalog_path.write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
     raw=json.dumps(catalog,ensure_ascii=False).replace("<","\\u003c")
     html=pathlib.Path(template).read_text(encoding="utf-8").replace("{{CATALOG}}",raw)
     assert "{{CATALOG}}" not in html

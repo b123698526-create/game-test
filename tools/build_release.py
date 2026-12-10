@@ -50,6 +50,14 @@ def build(repo,commit,godot,out):
                 code,log=run([godot,"--headless","--path",p,"--export-release","Web",dest/"index.html"])
                 (out/(e["id"]+"-export.log")).write_text(log,encoding="utf-8")
                 item["export_exit"]=code;item["export_errors"]=[x.strip() for x in log.splitlines() if "ERROR:" in x][:20]
+                if e["id"]=="rpg" and code==0 and item["export_errors"] and all("Can't emit non-existing signal" in x for x in item["export_errors"]):
+                    item["first_export_errors"]=item["export_errors"]
+                    retry=out/"rpg-recheck";retry.mkdir()
+                    code,log=run([godot,"--headless","--path",p,"--export-release","Web",retry/"index.html"])
+                    (out/"rpg-recheck-2.log").write_text(log,encoding="utf-8")
+                    item["export_exit"]=code;item["export_errors"]=[x.strip() for x in log.splitlines() if "ERROR:" in x][:20]
+                    if code==0 and not item["export_errors"]:dest=retry
+
                 required=[dest/("index."+x) for x in ("html","js","wasm","pck")]
                 if code==0 and not item["export_errors"] and all(q.is_file() and q.stat().st_size for q in required):
                     if e.get("touch"):

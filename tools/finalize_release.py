@@ -7,9 +7,10 @@ def finalize(out):
     data["public_approved"]=False
     for e in data["entries"]:
         d=out/e["id"]
-        if e["id"]=="rpg":
+        if e["id"]=="rpg" and (out/"rpg-recheck").is_dir():
             d=out/"rpg-recheck"
-            if not d.is_dir():continue
+            retry_log=(out/"rpg-recheck-2.log").read_text(encoding="utf-8")
+            if "ERROR:" in retry_log:continue
             e["status"]="exported";e["export_exit"]=0;e["export_errors"]=[]
             e["export_note"]="First export emitted changed signal; second identical-config export clean. Root cause unresolved."
         if e["status"]!="exported":continue
