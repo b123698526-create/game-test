@@ -1,0 +1,34 @@
+"""Render a local Hub from a verified build record; never publish unreviewed assets."""
+import pathlib,json,hashlib,sys,re,shutil
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def render(template,record,site):
+    site=pathlib.Path(site).resolve()
+    data=json.loads(pathlib.Path(record).read_text(encoding="utf-8"))
+    assert re.fullmatch(r"[0-9a-f]{40}",data["commit"])
+    assert data.get("public_approved") is False
+    version="preview-"+data["commit"][:12]
+    entries=[]
+    for e in data["entries"]:
+        assert re.fullmatch(r"[a-z][a-z0-9-]*",e["id"])
+        if not e.get("browser_pass") or e["status"]!="exported":continue
+        dest=site/"versions"/version/e["id"]
+        src=pathlib.Path(record).parent/e["artifact_dir"]
+        assert src.is_dir()
+        for n,h in e["files"].items():
+            assert pathlib.Path(n).name==n and sha(src/n)==h
+        assert (src/"index.pck").read_bytes()[:4]==b"GDPC"
+        assert (src/"index.wasm").read_bytes()[:4]==b"\0asm"
+        if not dest.exists():shutil.copytree(src,dest)
+        assert all(sha(dest/n)==h for n,h in e["files"].items())
+        entries.append({"id":e["id"],"title":e["title"],"scene":e["scene"],"href":dest.relative_to(site).as_posix()+"/index.html","pck":e["files"]["index.pck"],"verification":"Web 匯出及瀏覽器啟動通過"})
+    assets=[]
+    for p in sorted((site/"assets").rglob("*")):
+        if p.is_file() and p.suffix.lower() in (".png",".wav"):
+            assets.append({"href":p.relative_to(site).as_posix(),"name":p.name,"type":"audio" if p.suffix.lower()==".wav" else "image"})
+    catalog={"versions":[{"version":version,"commit":data["commit"],"entries":entries}],"assets":assets}
+    raw=json.dumps(catalog,ensure_ascii=False).replace("<","\\u003c")
+    html=pathlib.Path(template).read_text(encoding="utf-8").replace("{{CATALOG}}",raw)
+    assert "{{CATALOG}}" not in html
+    (site/"index.html").write_text(html,encoding="utf-8")
+    print("HUB_RENDER_OK version="+version+" entries="+str(len(entries))+" assets="+str(len(assets)))
+if __name__=="__main__":render(*sys.argv[1:])
