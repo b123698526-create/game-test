@@ -1,0 +1,70 @@
+{
+  "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+  "version": "preview-b14244942ba2",
+  "web_files": {
+    "web/profiles/mage.json": "5b1a8b8c6c4fd9f0f9f481c735b15f0bbfc7238cf95f66f8484edf960f55db28",
+    "web/profiles/rpg.json": "acf26e9c02c7b424386548b7c35ee60b8436d6ff00d5e82dd9c80603fb14f737",
+    "web/profiles/skeleton.json": "1c376960f5cd7d1e0e7ce586a7816b58974920d1d77e380679554998ff931ffb",
+    "web/profiles/spell.json": "c5b40446edd7e730dcf22a14ffe47ebc1676e55d4cffe7382dc9cec64f97a1db",
+    "web/shared/input-adapter.js": "127af98760373192286ba8703b95f839bb71687950669bd88f4cbd3221be4c54",
+    "web/shared/touch-controls.css": "5b4e46412bdce3029bd00085cab655d09596c0c6abd6debae959831c5b39dbc3",
+    "web/shared/touch-controls.js": "67faea1969fb74cb329b737a3bcd345b24de7b053e017a94eedffff560c76795"
+  },
+  "shells": {
+    "rpg": {
+      "base": "f2b37218d6a12489bf4ec3b55cd367d4929098a2289a7802c57a1ad8bc26d3c2",
+      "adapted": "f50680decda968be90b532d4cc61ab49bfe3d54ad1e7f5637a368d14b139f752",
+      "pck": "ea7d40b82952d3100e78d77460953da51ce702fd0a2f087e30d6405ac54f26eb"
+    },
+    "mage": {
+      "base": "69156bde065830a456d0e9940db0c1db73ed6cac553ff1ba6374976ad4d9b09f",
+      "adapted": "926da299d090e5425e43515e254eb9d837f355d52384c0be21cf6bcb0faba205",
+      "pck": "193dc850a4e63cd5449e1f4e35e5d79f091cf87badf8193f5bb3b0861dea9985"
+    },
+    "spell": {
+      "base": "0780343376bb97b821242685a8dc6159c1b6073a2446fcd7643adbdad8dcbb5c",
+      "adapted": "7d3df0f96fc07d7478260b9de112ff82e17789727dd96b6e83489020bc2a4b5d",
+      "pck": "717a05e8a0440d3826c899c5009b2798d91a1475201cb933660251534e0e58fa"
+    },
+    "skeleton": {
+      "base": "64cb5cc0f08ea7b1a41032706dc809591e124126a3ae419d5f49a96c170b5a30",
+      "adapted": "8b41f09f114a689112ef27e72977300dce5e8ad41f1b831e5f5989b26a004b69",
+      "pck": "acdcf102b6e0c160ab82565572fe649dbc6ac433efbbe7334b7b3d3c4d216d84"
+    }
+  },
+  "validation": {
+    "hub_ui_pass": true,
+    "entries": [
+      {
+        "id": "rpg",
+        "engine_started": true,
+        "touch_profile_pass": true,
+        "render_changed": true,
+        "console_errors": []
+      },
+      {
+        "id": "mage",
+        "engine_started": true,
+        "touch_profile_pass": true,
+        "render_changed": true,
+        "console_errors": []
+      },
+      {
+        "id": "spell",
+        "engine_started": true,
+        "touch_profile_pass": true,
+        "render_changed": true,
+        "console_errors": []
+      },
+      {
+        "id": "skeleton",
+        "engine_started": true,
+        "touch_profile_pass": true,
+        "render_changed": true,
+        "console_errors": []
+      }
+    ]
+  },
+  "physical_device_verified": false,
+  "public_approved": false
+}

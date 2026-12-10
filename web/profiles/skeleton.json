@@ -1,0 +1,30 @@
+{
+  "id": "skeleton",
+  "aim": false,
+  "controls": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "name": "Idle",
+      "kind": "key",
+      "value": "Digit1",
+      "group": "action"
+    },
+    {
+      "id": "walk",
+      "label": "Walk",
+      "name": "Walk",
+      "kind": "key",
+      "value": "Digit2",
+      "group": "action"
+    },
+    {
+      "id": "cast",
+      "label": "Cast",
+      "name": "Cast",
+      "kind": "key",
+      "value": "Digit3",
+      "group": "action"
+    }
+  ]
+}

@@ -60,8 +60,6 @@ def build(repo,commit,godot,out):
 
                 required=[dest/("index."+x) for x in ("html","js","wasm","pck")]
                 if code==0 and not item["export_errors"] and all(q.is_file() and q.stat().st_size for q in required):
-                    if e.get("touch"):
-                        subprocess.check_call([sys.executable,"-B",str(p/"tools/add_touch_controls.py"),str(dest/"index.html")])
                     item["status"]="exported";item["files"]={q.name:digest(q) for q in dest.iterdir() if q.is_file()}
             print("EXPORT",e["id"],item.get("export_exit"),item.get("export_errors"),item["status"],flush=True)
             result["entries"].append(item)

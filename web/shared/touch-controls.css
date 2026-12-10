@@ -1,0 +1,10 @@
+#touch-controls{position:fixed;inset:0;z-index:2147483647;pointer-events:none;color:white;font:14px system-ui,sans-serif}
+#touch-controls button,#touch-controls a,#hub-home{box-sizing:border-box;pointer-events:auto;touch-action:none;color:white;background:rgba(30,42,61,.84);border:1px solid rgba(224,232,246,.72);border-radius:10px;font:inherit;min-width:44px;min-height:44px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touch-controls button.held{background:#667fa5}#touch-controls a,#hub-home{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 10px}
+#touch-controls .touch-nav{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:flex;gap:6px}
+#touch-controls .touch-pad{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(3,clamp(44px,10vw,58px));grid-template-rows:repeat(2,clamp(44px,10vw,58px));gap:3px}
+#touch-controls .up{grid-column:2;grid-row:1}#touch-controls .left{grid-column:1;grid-row:2}#touch-controls .down{grid-column:2;grid-row:2}#touch-controls .right{grid-column:3;grid-row:2}
+#touch-controls .touch-actions{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:48vw}
+#touch-controls .action{padding:0 10px;min-height:48px}
+#touch-controls[data-visible="false"] .touch-pad,#touch-controls[data-visible="false"] .touch-actions{display:none}
+body>a#hub-home{position:fixed;top:8px;right:8px;z-index:2147483647}
