@@ -32,6 +32,11 @@ func _physics_process(delta: float) -> void:
 
 
 func initialize(_enemy: Enemy) -> void:
+	if current_state != null:
+		current_state.exit()
+	current_state = null
+	prev_state = null
+	process_mode = Node.PROCESS_MODE_DISABLED
 	states.clear()
 
 	for child in get_children():
@@ -54,9 +59,6 @@ func initialize(_enemy: Enemy) -> void:
 
 		if not _enemy.animated_sprite.animation_finished.is_connected(callable_sprite):
 			_enemy.animated_sprite.animation_finished.connect(callable_sprite)
-
-	current_state = null
-	prev_state = null
 
 	if states.size() > 0:
 		change_state(states[0])

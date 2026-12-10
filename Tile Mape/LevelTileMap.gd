@@ -37,6 +37,10 @@ func activate_map() -> void:
 	var camera_bounds := get_camera_bounds()
 	var player_bounds := get_player_bounds()
 
+	if not camera_bounds.has_area() or not player_bounds.has_area():
+		push_warning("LevelMap: invalid map bounds")
+		return
+
 	var camera_points: Array[Vector2] = [
 		camera_bounds.position,
 		camera_bounds.end
@@ -55,6 +59,10 @@ func deactivate_map() -> void:
 
 func get_player_spawn_position() -> Vector2:
 	var spawn := get_node_or_null(player_spawn_path) as Node2D
+	# 舊版 Area01 將出生點設為 TileMapLayer 的同層節點。
+	var map_node: Node2D = self
+	if spawn == null and map_node is TileMapLayer and get_parent() != null:
+		spawn = get_parent().get_node_or_null(player_spawn_path) as Node2D
 
 	if spawn == null:
 		return global_position
@@ -64,12 +72,18 @@ func get_player_spawn_position() -> Vector2:
 
 func get_camera_bounds() -> Rect2:
 	var layer := get_node_or_null(camera_bounds_layer_path) as TileMapLayer
+	var map_node: Node2D = self
+	if layer == null and map_node is TileMapLayer:
+		layer = map_node as TileMapLayer
 
 	if layer == null:
 		push_warning("找不到相機邊界圖層：" + str(camera_bounds_layer_path))
 		return Rect2(global_position, Vector2.ZERO)
 
-	return _get_layer_global_bounds(layer).grow_individual(
+	var bounds := _get_layer_global_bounds(layer)
+	if not bounds.has_area():
+		return bounds
+	return bounds.grow_individual(
 		camera_bounds_padding.x,
 		camera_bounds_padding.y,
 		camera_bounds_padding.x,
@@ -79,21 +93,19 @@ func get_camera_bounds() -> Rect2:
 
 func get_player_bounds() -> Rect2:
 	var layer := get_node_or_null(player_bounds_layer_path) as TileMapLayer
+	var map_node: Node2D = self
+	if layer == null and map_node is TileMapLayer:
+		layer = map_node as TileMapLayer
 
 	if layer == null:
 		push_warning("找不到玩家邊界圖層：" + str(player_bounds_layer_path))
 		return Rect2(global_position, Vector2.ZERO)
 
-	return _get_layer_global_bounds(layer).grow(-player_padding)
+	var bounds := _get_layer_global_bounds(layer)
+	if not bounds.has_area():
+		return bounds
+	return bounds.grow(-player_padding)
 
 
 func _get_layer_global_bounds(layer: TileMapLayer) -> Rect2:
-	var used_rect: Rect2i = layer.get_used_rect()
-	var tile_size: Vector2 = layer.tile_set.tile_size
-
-	var local_position := Vector2(used_rect.position) * tile_size
-	var local_size := Vector2(used_rect.size) * tile_size
-
-	var global_position := layer.to_global(local_position)
-
-	return Rect2(global_position, local_size)
+	return LevelManager.get_layer_world_rect(layer)

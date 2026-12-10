@@ -10,10 +10,11 @@ func _ready() -> void:
 
 
 func UpdateLimits(bounds: Array[Vector2]) -> void:
-	if bounds.is_empty():
+	if bounds.size() != 2:
 		return
-
-	if bounds.size() < 2:
+	if not bounds[0].is_finite() or not bounds[1].is_finite():
+		return
+	if bounds[1].x <= bounds[0].x or bounds[1].y <= bounds[0].y:
 		return
 
 	limit_left = int(bounds[0].x)

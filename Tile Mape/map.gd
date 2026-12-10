@@ -12,10 +12,6 @@ extends Node2D
 @export var player_padding: float = 48.0
 
 
-func _ready() -> void:
-	pass
-
-
 func get_map_label() -> String:
 	if map_id.is_empty():
 		return name
@@ -125,24 +121,8 @@ func get_tilemap_layer(layer_path: NodePath, fallback_name: String) -> TileMapLa
 
 
 func get_world_bounds_from_layer(layer: TileMapLayer, padding: Vector2) -> Array[Vector2]:
-	if layer.tile_set == null:
-		push_warning(layer.name + " 沒有 TileSet")
+	var bounds := LevelManager.get_layer_world_rect(layer)
+	if not bounds.has_area():
+		push_warning("Map: missing or empty TileMapLayer")
 		return []
-
-	var used_rect: Rect2i = layer.get_used_rect()
-
-	if used_rect.size == Vector2i.ZERO:
-		push_warning(layer.name + " 沒有任何 Tile")
-		return []
-
-	var tile_size: Vector2 = Vector2(layer.tile_set.tile_size)
-
-	var world_min: Vector2 = layer.to_global(
-		Vector2(used_rect.position) * tile_size
-	) - padding
-
-	var world_max: Vector2 = layer.to_global(
-		Vector2(used_rect.end) * tile_size
-	) + padding
-
-	return [world_min, world_max]
+	return [bounds.position - padding, bounds.end + padding]

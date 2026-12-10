@@ -32,7 +32,7 @@ func exit() -> void:
 
 
 func process(_delta: float) -> EnemyState:
-	if enemy.player == null or enemy.player_detected == false:
+	if not is_instance_valid(enemy.player) or not enemy.player_detected:
 		print("CHASE LOST PLAYER")
 		return next_state
 
@@ -49,7 +49,7 @@ func process(_delta: float) -> EnemyState:
 
 
 func physics(delta: float) -> EnemyState:
-	if enemy.player == null or enemy.player_detected == false:
+	if not is_instance_valid(enemy.player) or not enemy.player_detected:
 		return next_state
 
 	_chase_time += delta
@@ -57,13 +57,14 @@ func physics(delta: float) -> EnemyState:
 	var to_player := enemy.player.global_position - enemy.global_position
 
 	if to_player == Vector2.ZERO:
+		enemy.velocity = Vector2.ZERO
 		return null
 
 	var direction_to_player := to_player.normalized()
 
 	var current_speed := chase_speed
 
-	# 剛進入 chase 的前幾秒給一段爆衝
+	# 剛進入追擊時短暫爆衝，之後回到正常追擊速度。
 	if _chase_time <= burst_time:
 		current_speed = burst_speed
 

@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var maps_root: Node2D = $Maps
+@onready var maps_root: Node2D = get_node_or_null("Maps") as Node2D
 
 var current_map: Node2D = null
 var start_map: Node2D = null
@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func ChangeMapBounds(camera_bounds: Array[Vector2], player_bounds: Array[Vector2]) -> void:
-	current_tilemap_bounds = player_bounds
+	current_tilemap_bounds = camera_bounds
 	current_player_bounds = player_bounds
 
 	TileMapBoundsChanged.emit(camera_bounds)
@@ -62,16 +62,16 @@ func setup_start_map() -> void:
 
 
 func transition_to_random_map() -> void:
-	pick_random_map_without_start_map()
-	move_player_to_current_map_spawn()
+	if pick_random_map_without_start_map():
+		move_player_to_current_map_spawn()
 
 
-func pick_random_map_without_start_map() -> void:
+func pick_random_map_without_start_map() -> bool:
 	var maps: Array[Node2D] = get_level_maps()
 
 	if maps.is_empty():
 		push_warning("Maps 底下沒有任何 Node2D")
-		return
+		return false
 
 	var candidates: Array[Node2D] = []
 
@@ -86,7 +86,7 @@ func pick_random_map_without_start_map() -> void:
 
 	if candidates.is_empty():
 		push_warning("沒有可抽選的隨機地圖。請確認除了起始地圖外，至少還有兩張隨機地圖")
-		return
+		return false
 
 	var selected_map: Node2D = candidates.pick_random()
 
@@ -100,6 +100,7 @@ func pick_random_map_without_start_map() -> void:
 		current_map.activate_map()
 
 	print("Selected Random Map: ", current_map.get_map_label())
+	return true
 
 
 func move_player_to_current_map_spawn() -> void:
@@ -120,9 +121,12 @@ func move_player_to_current_map_spawn() -> void:
 
 func get_level_maps() -> Array[Node2D]:
 	var result: Array[Node2D] = []
-
-	for child: Node in maps_root.get_children():
-		if child is Node2D:
+	# Area01 的地圖是直接子節點；Playground 使用 Maps 容器。
+	var container: Node = maps_root if maps_root != null else self
+	for child: Node in container.get_children():
+		if (child is Node2D and child.has_method("activate_map")
+			and child.has_method("deactivate_map") and child.has_method("get_map_label")
+			and child.has_method("get_player_spawn_position")):
 			result.append(child as Node2D)
 
 	return result

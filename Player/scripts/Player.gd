@@ -23,10 +23,15 @@ var attack_pivot: Node2D = null
 var attack_hit_box: Area2D = null
 var attack_collision_shape: CollisionShape2D = null
 
+var _max_hp: int = 0
 var invulnerable: bool = false
+var _invulnerability_generation: int = 0
+var _attack_direction_locked: bool = false
 
 
 func _ready() -> void:
+	_max_hp = maxi(hp, 0)
+	PlayerHur.update_hp(hp, _max_hp)
 	_setup_attack_nodes()
 	set_attack_hit_box_enabled(false)
 
@@ -45,7 +50,8 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	update_attack_direction_to_mouse()
+	if not _attack_direction_locked:
+		update_attack_direction_to_mouse()
 	move_and_slide()
 
 
@@ -73,6 +79,11 @@ func _setup_attack_nodes() -> void:
 
 	if attack_hit_box != null:
 		attack_collision_shape = attack_hit_box.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if attack_collision_shape == null:
+			for child in attack_hit_box.get_children():
+				if child is CollisionShape2D:
+					attack_collision_shape = child as CollisionShape2D
+					break
 	else:
 		push_warning("Player 找不到 HitBox。請確認 HitBox 在 Player/AttackPivot/HitBox")
 
@@ -127,10 +138,17 @@ func update_attack_direction_to_mouse() -> void:
 
 func lock_attack_direction_to_mouse() -> void:
 	update_attack_direction_to_mouse()
+	_attack_direction_locked = true
+
+
+func unlock_attack_direction() -> void:
+	_attack_direction_locked = false
 
 
 func set_attack_hit_box_enabled(enabled: bool) -> void:
 	if attack_hit_box != null:
+		# 受傷盒偵測的是 monitorable，不能只切換 monitoring。
+		attack_hit_box.set_deferred("monitorable", enabled)
 		attack_hit_box.set_deferred("monitoring", enabled)
 
 	if attack_collision_shape != null:
@@ -211,15 +229,21 @@ func update_hp(value: int) -> void:
 
 	if hp <= 0:
 		hp = 0
+	PlayerHur.update_hp(hp, _max_hp)
 
 
 func make_invulnerable(duration: float = 1.0) -> void:
+	_invulnerability_generation += 1
+	var generation := _invulnerability_generation
 	invulnerable = true
 
 	if hurt_box != null:
 		hurt_box.set_deferred("monitoring", false)
 
-	await get_tree().create_timer(duration).timeout
+	await get_tree().create_timer(maxf(duration, 0.0)).timeout
+	# 舊計時器不得提前解除新的一次無敵。
+	if generation != _invulnerability_generation:
+		return
 
 	invulnerable = false
 

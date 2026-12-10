@@ -63,15 +63,6 @@ func _ready() -> void:
 		state_machine.initialize(self)
 
 
-func _process(_delta: float) -> void:
-	pass
-
-
-func _physics_process(_delta: float) -> void:
-	# 移動交給 EnemyState 控制
-	pass
-
-
 func set_direction(_direction: Vector2) -> bool:
 	if _direction == Vector2.ZERO:
 		return false
@@ -283,12 +274,12 @@ func respawn() -> void:
 		hurt_shape.set_deferred("disabled", false)
 
 	if hit_box != null:
-		hit_box.monitoring = false
+		hit_box.set_deferred("monitoring", false)
 
 	var hit_box_shape := get_node_or_null("HitBox/CollisionShape2D") as CollisionShape2D
 
 	if hit_box_shape != null:
-		hit_box_shape.disabled = true
+		hit_box_shape.set_deferred("disabled", true)
 
 	if state_machine != null:
 		state_machine.initialize(self)

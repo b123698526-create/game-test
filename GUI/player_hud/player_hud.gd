@@ -1,40 +1,30 @@
 extends CanvasLayer
 
-var hearts : Array[ Heart_GUI ] = []
+var hearts: Array[Heart_GUI] = []
 
 
 func _ready() -> void:
 	for child in $Control/HFlowContainer.get_children():
 		if child is Heart_GUI:
 			hearts.append(child)
-			child.visible =false
+			child.visible = false
 
 
-func update_hp ( _hp : int,_max_hp : int ) -> void:
-	update_max_hp(_max_hp)
-	for i in _max_hp:
-		update_hearts(i,_hp)
-
-func update_hearts(_index:int,_hp:int) -> void:
-	var _value : int = clampi(_hp - _index * 2,0,2)
-	hearts[_index].value = _value
-	
-	
-	pass
-	
-	
-func update_max_hp(_max_hp:int)  -> void:
-	var _heart_count : int = roundi(_max_hp *0.5)
+func update_hp(hp: int, max_hp: int) -> void:
+	update_max_hp(max_hp)
+	var safe_hp := clampi(hp, 0, maxi(max_hp, 0))
 	for i in hearts.size():
-		if i <_heart_count:
-			hearts[i].visible = true
-		else :
-			hearts[i].visible = false
-		
-		
-		
-	pass
+		update_hearts(i, safe_hp)
 
-	
-	
-	
+
+func update_hearts(index: int, hp: int) -> void:
+	if index < 0 or index >= hearts.size():
+		return
+	hearts[index].value = clampi(hp - index * 2, 0, 2)
+
+
+func update_max_hp(max_hp: int) -> void:
+	# 每顆心代表兩點 HP，奇數上限需保留半顆心。
+	var heart_count := ceili(maxi(max_hp, 0) / 2.0)
+	for i in hearts.size():
+		hearts[i].visible = i < heart_count

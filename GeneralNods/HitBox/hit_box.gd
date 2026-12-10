@@ -6,5 +6,5 @@ extends Area2D
 
 
 func _ready() -> void:
+	# 保留各場景設定的 monitorable，避免覆蓋玩家的初始關閉狀態。
 	monitoring = false
-	monitorable = true

@@ -22,6 +22,7 @@ var _hitbox_disabled: bool = false
 var _animation_finished: bool = false
 var _can_exit: bool = false
 var _finish_started: bool = false
+var _entry_generation: int = 0
 
 
 func init() -> void:
@@ -29,6 +30,7 @@ func init() -> void:
 
 
 func enter() -> void:
+	_entry_generation += 1
 	print("ENTER ATTACK")
 
 	_attack_timer = 0.0
@@ -50,6 +52,7 @@ func enter() -> void:
 
 
 func exit() -> void:
+	_entry_generation += 1
 	print("EXIT ATTACK")
 	disable_hit_box()
 
@@ -57,7 +60,7 @@ func exit() -> void:
 func process(delta: float) -> EnemyState:
 	_attack_timer += delta
 
-	if not _hitbox_enabled and _attack_timer >= hitbox_enable_time:
+	if not _animation_finished and not _hitbox_enabled and _attack_timer >= hitbox_enable_time:
 		_hitbox_enabled = true
 		enable_hit_box()
 
@@ -112,10 +115,13 @@ func _finish_attack() -> void:
 
 	_finish_started = true
 	_animation_finished = true
+	disable_hit_box()
 
+	var generation := _entry_generation
 	await get_tree().create_timer(attack_cooldown).timeout
 
-	_can_exit = true
+	if generation == _entry_generation and state_machine.current_state == self:
+		_can_exit = true
 
 
 func get_next_state() -> EnemyState:

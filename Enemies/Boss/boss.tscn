@@ -71,8 +71,9 @@ next_state = NodePath("../idle")
 script = ExtResource("6_blpaj")
 next_state = NodePath("../idle")
 
-[node name="chase" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("next_state")]
+[node name="chase" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("attack_state", "next_state")]
 script = ExtResource("7_m5fas")
+attack_state = NodePath("../attack")
 next_state = NodePath("../idle")
 
 [node name="attack" type="Node" parent="EnemyStateMachine"]

@@ -19,7 +19,7 @@ func exit() -> void:
 
 
 func process(_delta: float) -> EnemyState:
-	if enemy.player_detected and enemy.player != null:
+	if enemy.player_detected and is_instance_valid(enemy.player):
 		var target_chase_state := get_chase_state()
 
 		if target_chase_state == null:
@@ -29,10 +29,6 @@ func process(_delta: float) -> EnemyState:
 		print("IDLE CHANGE TO CHASE")
 		return target_chase_state
 
-	return null
-
-
-func physics(_delta: float) -> EnemyState:
 	return null
 
 

@@ -17,43 +17,29 @@ script = ExtResource("1_threo")
 visible = false
 is_start_map = true
 map_id = null
-camera_bounds_layer_path = null
-player_bounds_layer_path = null
 camera_bounds_padding = null
 player_padding = null
 
 [node name="Map2" parent="Maps" instance=ExtResource("3_bia53")]
 visible = false
-is_start_map = null
 map_id = null
-camera_bounds_layer_path = null
-player_bounds_layer_path = null
 camera_bounds_padding = null
 player_padding = null
 
 [node name="Map3" parent="Maps" instance=ExtResource("4_ta15a")]
 visible = false
-is_start_map = null
 map_id = null
-camera_bounds_layer_path = null
-player_bounds_layer_path = null
 camera_bounds_padding = null
 player_padding = null
 
 [node name="Map4" parent="Maps" instance=ExtResource("5_3px5j")]
 visible = false
-is_start_map = null
 map_id = null
-camera_bounds_layer_path = null
-player_bounds_layer_path = null
 camera_bounds_padding = null
 player_padding = null
 
 [node name="Map5" parent="Maps" instance=ExtResource("7_bia53")]
 visible = false
-is_start_map = null
 map_id = null
-camera_bounds_layer_path = null
-player_bounds_layer_path = null
 camera_bounds_padding = null
 player_padding = null

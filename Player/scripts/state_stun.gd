@@ -12,6 +12,7 @@ extends State
 var hit_box: Node2D = null
 var next_state: State = null
 var _stun_timer_running: bool = false
+var _entry_generation: int = 0
 
 
 func init() -> void:
@@ -24,12 +25,13 @@ func init() -> void:
 
 
 func enter() -> void:
+	_entry_generation += 1
 	next_state = null
 	_stun_timer_running = false
 
 	var knockback_direction: Vector2 = Vector2.ZERO
 
-	if hit_box != null:
+	if is_instance_valid(hit_box):
 		knockback_direction = hit_box.global_position.direction_to(player.global_position)
 	else:
 		knockback_direction = -player.cardinal_direction
@@ -51,6 +53,7 @@ func enter() -> void:
 
 
 func exit() -> void:
+	_entry_generation += 1
 	next_state = null
 	player.velocity = Vector2.ZERO
 
@@ -61,10 +64,6 @@ func process(_delta: float) -> State:
 
 func physics(delta: float) -> State:
 	player.velocity = player.velocity.move_toward(Vector2.ZERO, decelerate_speed * delta)
-	return null
-
-
-func handle_input(_event: InputEvent) -> State:
 	return null
 
 
@@ -82,11 +81,11 @@ func _start_stun_timer() -> void:
 		return
 
 	_stun_timer_running = true
-	_wait_for_stun_end()
+	_wait_for_stun_end(_entry_generation)
 
 
-func _wait_for_stun_end() -> void:
+func _wait_for_stun_end(generation: int) -> void:
 	await get_tree().create_timer(stun_duration).timeout
 
-	if state_machine.current_state == self:
+	if generation == _entry_generation and state_machine.current_state == self:
 		next_state = idle

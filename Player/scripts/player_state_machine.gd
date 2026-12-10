@@ -33,6 +33,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func initialize(_player: Player) -> void:
+	if current_state != null:
+		current_state.exit()
+	current_state = null
+	prev_state = null
+	process_mode = Node.PROCESS_MODE_DISABLED
 	states.clear()
 
 	for child in get_children():

@@ -34,10 +34,6 @@ func enter() -> void:
 		push_warning(enemy.name + " 找不到死亡動畫：" + String(anim_name))
 
 
-func exit() -> void:
-	pass
-
-
 func process(delta: float) -> EnemyState:
 	_timer -= delta
 

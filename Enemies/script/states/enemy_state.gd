@@ -10,10 +10,6 @@ func init() -> void:
 	pass
 
 
-func _ready() -> void:
-	pass
-
-
 func enter() -> void:
 	pass
 

@@ -29,7 +29,7 @@ side_sprite_faces_left = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2.503395e-06)
-scale = Vector2(2.5, 2.5)
+scale = Vector2(2.5136807, 2.5154867)
 shape = SubResource("CircleShape2D_fjwbl")
 
 [node name="HitBox" parent="." instance=ExtResource("1_maqqy")]
@@ -43,8 +43,8 @@ debug_color = Color(1, 0, 0, 0.41960785)
 [node name="HurtBox" parent="." instance=ExtResource("2_rimnd")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
-position = Vector2(-1.1920929e-07, -22.000002)
-scale = Vector2(5, 5)
+position = Vector2(-7.1054274e-15, -22)
+scale = Vector2(3.8587003, 3.8587003)
 shape = SubResource("CircleShape2D_4abdg")
 
 [node name="DetectionRange" parent="." instance=ExtResource("2_4wvcg")]
