@@ -12,7 +12,24 @@
           "pck": "ea7d40b82952d3100e78d77460953da51ce702fd0a2f087e30d6405ac54f26eb",
           "verification": "Web 匯出及瀏覽器啟動通過",
           "base_shell_sha256": "f2b37218d6a12489bf4ec3b55cd367d4929098a2289a7802c57a1ad8bc26d3c2",
-          "web_shell_sha256": "f50680decda968be90b532d4cc61ab49bfe3d54ad1e7f5637a368d14b139f752"
+          "web_shell_sha256": "f50680decda968be90b532d4cc61ab49bfe3d54ad1e7f5637a368d14b139f752",
+          "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "version_id": "rpg@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "display_version": "1.0 demo",
+          "related_versions": [
+            {
+              "version_id": "mage@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+              "relation": "same-source"
+            },
+            {
+              "version_id": "spell@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+              "relation": "same-source"
+            },
+            {
+              "version_id": "skeleton@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+              "relation": "same-source"
+            }
+          ]
         },
         {
           "id": "mage",
@@ -22,7 +39,11 @@
           "pck": "193dc850a4e63cd5449e1f4e35e5d79f091cf87badf8193f5bb3b0861dea9985",
           "verification": "Web 匯出及瀏覽器啟動通過",
           "base_shell_sha256": "69156bde065830a456d0e9940db0c1db73ed6cac553ff1ba6374976ad4d9b09f",
-          "web_shell_sha256": "926da299d090e5425e43515e254eb9d837f355d52384c0be21cf6bcb0faba205"
+          "web_shell_sha256": "926da299d090e5425e43515e254eb9d837f355d52384c0be21cf6bcb0faba205",
+          "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "version_id": "mage@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "display_version": "1.0 demo",
+          "related_versions": []
         },
         {
           "id": "spell",
@@ -32,7 +53,11 @@
           "pck": "717a05e8a0440d3826c899c5009b2798d91a1475201cb933660251534e0e58fa",
           "verification": "Web 匯出及瀏覽器啟動通過",
           "base_shell_sha256": "0780343376bb97b821242685a8dc6159c1b6073a2446fcd7643adbdad8dcbb5c",
-          "web_shell_sha256": "7d3df0f96fc07d7478260b9de112ff82e17789727dd96b6e83489020bc2a4b5d"
+          "web_shell_sha256": "7d3df0f96fc07d7478260b9de112ff82e17789727dd96b6e83489020bc2a4b5d",
+          "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "version_id": "spell@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "display_version": "1.0 demo",
+          "related_versions": []
         },
         {
           "id": "skeleton",
@@ -42,7 +67,11 @@
           "pck": "acdcf102b6e0c160ab82565572fe649dbc6ac433efbbe7334b7b3d3c4d216d84",
           "verification": "Web 匯出及瀏覽器啟動通過",
           "base_shell_sha256": "64cb5cc0f08ea7b1a41032706dc809591e124126a3ae419d5f49a96c170b5a30",
-          "web_shell_sha256": "8b41f09f114a689112ef27e72977300dce5e8ad41f1b831e5f5989b26a004b69"
+          "web_shell_sha256": "8b41f09f114a689112ef27e72977300dce5e8ad41f1b831e5f5989b26a004b69",
+          "source_commit": "b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "version_id": "skeleton@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+          "display_version": "1.0 demo",
+          "related_versions": []
         }
       ],
       "web_files": {
@@ -53,7 +82,8 @@
         "web/shared/input-adapter.js": "be5726cab6c55a4a92afd66b3e0203364ad8ffa92f401c0bd72495896dc94496",
         "web/shared/touch-controls.css": "a197469c444efaabe7338e656b678af702168f7d7d01060a9aa0177a0048ccb0",
         "web/shared/touch-controls.js": "04902ef8c48ef42dcc877ab1137204cba5bf3e3d7eac162eed4d4fdac310e15d"
-      }
+      },
+      "display_version": "1.0 demo"
     }
   ],
   "assets": [
@@ -127,5 +157,6 @@
       "name": "Grass-01.png",
       "type": "image"
     }
-  ]
+  ],
+  "schema_version": 2
 }

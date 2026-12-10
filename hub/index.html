@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Development Hub</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Natrubris</title><script>
+(()=>{let m="system";try{const v=localStorage.getItem("natrubris.theme");if(["system","light","dark"].includes(v))m=v}catch{}const q=matchMedia("(prefers-color-scheme: dark)");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=m==="system"?(q.matches?"dark":"light"):m})();
+</script>
 <style>
 :root{color-scheme:light;--ink:#22242b;--muted:#777b88;--line:#e8e8ed;--soft:#f2f1f8}*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:790px;margin:22px auto;padding:0 18px 32px}.hub{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px}h1{font-size:clamp(23px,5vw,28px);line-height:1.25;margin:0 0 16px;font-weight:700}h2{font-size:15px;margin:12px 0 2px}button,select{font:inherit;color:inherit}button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--muted);font-size:13px}button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}.modes,.versions{display:flex;gap:4px;flex-wrap:wrap}.modes{margin-bottom:12px}.versions{margin:8px 0 14px}.versions button{overflow-wrap:anywhere;max-width:100%}.muted,small,label{color:var(--muted);font-size:13px}select{width:100%;border:1px solid var(--line);border-radius:999px;background:white;padding:10px 12px;margin:8px 0 12px}a{color:inherit;text-decoration:none} .entry-card{position:relative;border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;background:#fff}
 .entry-card.hero-card{background:var(--soft);margin:0 0 12px}
 .hero,.test-row{display:flex;position:relative;align-items:center;gap:10px;width:100%;padding:12px 62px 12px 12px;min-width:0;min-height:70px}
 .hero{flex-direction:column;justify-content:center;gap:4px;min-height:126px;text-align:center;padding:16px 62px 16px 12px}
-.hero strong{font-size:22px}.hero svg{width:30px;height:30px;flex:none}
+.hero strong,.hero small{display:block}.hero strong{font-size:22px}.hero svg{width:30px;height:30px;flex:none}
 .test-row svg{width:19px;height:19px;color:#666978;flex:none}.test-row .text{flex:1;min-width:0}.test-row strong,.test-row small{display:block}.test-row .chevron{width:16px}
 .entry-card small{overflow-wrap:anywhere}.hero:hover,.test-row:hover{background:#eeedf5}
 .entry-card .entry-source{margin:0;font-size:12px;color:var(--muted)}
@@ -16,38 +18,73 @@
 .source-info dt{font-weight:600;margin-top:6px}.source-info dd{margin:0;overflow-wrap:anywhere}.source-info code{font-size:11px}
 .hero:focus-visible,.test-row:focus-visible,button:focus-visible,.entry-source summary:focus-visible{outline:2px solid #8584a8;outline-offset:-3px}
 footer{margin-top:18px;color:var(--muted);font-size:12px}details{margin-top:12px;font-size:13px;color:var(--muted)}summary{cursor:pointer}code{overflow-wrap:anywhere;word-break:break-all}.source-row{margin:8px 0}.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}.assets figure{margin:0;border:1px solid var(--line);padding:8px;border-radius:8px}.assets img{width:100%;height:90px;object-fit:contain;image-rendering:pixelated}.assets audio{width:100%}.assets figcaption{overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:440px){main{margin:12px auto;padding:0 10px 24px}.hub{padding:16px 14px}}
-</style></head><body><main><article class="hub"><h1>Game Development Hub</h1>
+
+:root{--page:#fafafa;--surface:#fff;--ink:#22242b;--muted:#626674;--line:#dedfe6;--soft:#f2f1f8;--hover:#eeedf5;--detail:#fafafa;--icon:#666978;--focus:#7776a0}
+:root[data-theme=dark]{color-scheme:dark;--page:#15161a;--surface:#1d1f25;--ink:#f1f2f5;--muted:#b3b7c4;--line:#3c3e48;--soft:#292b35;--hover:#333542;--detail:#191b20;--icon:#b3b7c4;--focus:#b9b6ef}
+body{background:var(--page)}.hub,.entry-card,.entry-source summary,select{background:var(--surface)}.entry-card.hero-card{background:var(--soft)}.hero:hover,.test-row:hover{background:var(--hover)}.entry-source .source-info{background:var(--detail)}.test-row svg{color:var(--icon)}
+.hub-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.hub-header h1{margin:0;min-width:0;overflow-wrap:anywhere}.theme-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}.theme-toggle:hover{background:var(--soft)}.theme-toggle svg{width:20px;height:20px}
+.asset-section{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}.asset-section h2{font-size:17px;margin:6px 0}.asset-section>p{margin:0 0 12px}.asset-group{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:8px 0;overflow:hidden}.asset-group>summary{display:flex;align-items:center;gap:10px;padding:12px;min-height:64px;list-style:none;color:var(--ink)}.asset-group>summary::-webkit-details-marker{display:none}.asset-group>summary:hover{background:var(--soft)}.asset-group>summary svg{width:20px;height:20px;flex:none}.asset-group>summary .asset-label{flex:1;min-width:0}.asset-label strong,.asset-label small{display:block}.asset-group>summary .chevron{width:16px;transform:rotate(90deg)}.asset-group[open]>summary .chevron{transform:rotate(-90deg)}.asset-group .assets{margin:0;padding:10px;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.asset-group[data-category=attack] .assets,.asset-group[data-category=music] .assets{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.assets figure{min-width:0;background:var(--detail)}.assets figcaption{font-size:12px;margin-top:6px}.assets audio{display:block;max-width:100%;height:40px}.asset-preview{display:block;width:100%;border:0;border-radius:6px;padding:0;background:var(--soft);cursor:zoom-in}.asset-preview img{display:block}.asset-empty{margin:0;padding:12px;border-top:1px solid var(--line)}
+#image-preview{max-width:min(90vw,720px);width:100%;max-height:90vh;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}#image-preview::backdrop{background:rgba(0,0,0,.65)}#image-preview .preview-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;overflow-wrap:anywhere}#image-preview img{display:block;width:100%;max-height:65vh;object-fit:contain;image-rendering:pixelated;background:var(--soft)}#preview-close{border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;padding:6px}
+.project-source{text-align:center;border-top:1px solid var(--line);padding-top:22px;margin-top:22px}.project-source p{margin:4px 0}.project-source a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;font-size:14px}.project-source a:hover{text-decoration:underline}.project-source svg{width:18px;height:18px}.project-source a svg:last-child{width:13px;height:13px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+</style></head><body><main><article class="hub"><header class="hub-header"><h1>Natrubris</h1><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換外觀模式"></button></header>
 <nav class="modes" aria-label="瀏覽模式"><button id="by-version" aria-pressed="true">依版本瀏覽</button><button id="by-feature" aria-pressed="false">依功能瀏覽</button></nav>
 <section id="version-view"><label>選擇完整遊戲版本</label><div id="version" class="versions"></div><div id="version-content"></div></section>
 <section id="feature-view" hidden><label for="feature">選擇功能系統</label><select id="feature"></select><div id="feature-content"></div></section>
-<footer>本機候選版本，尚未公開發布。</footer>
-<details id="asset-section"><summary>既有展示素材</summary><div id="assets" class="assets"></div></details></article></main>
+<section id="asset-section" class="asset-section"><h2>展示素材</h2><p class="muted">依照素材用途分類，點擊展開瀏覽。</p><div id="assets"></div></section>
+<footer class="project-source"><p>PROJECT SOURCE</p><a id="project-link" href="https://github.com/b123698526-create/game-test" target="_blank" rel="noopener noreferrer">GitHub 專案原始碼</a><p>Natrubris · 1.0 demo</p></footer>
+<dialog id="image-preview" aria-labelledby="preview-name"><div class="preview-header"><strong id="preview-name"></strong><button id="preview-close" type="button" aria-label="關閉圖片預覽">關閉</button></div><img id="preview-image" alt=""></dialog></article></main>
 <script type="application/json" id="catalog">{{CATALOG}}</script><script>
 const data=JSON.parse(document.getElementById("catalog").textContent),$=id=>document.getElementById(id),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
-const names={rpg:"RPG 完整遊戲",mage:"法師系統",spell:"戰士／法術系統",skeleton:"骨架動畫系統"};
+const displayVersion=(v,e)=>e?.display_version||v.display_version||v.version;
+const versionIndex=new Map(data.versions.flatMap(v=>v.entries.map(e=>[e.version_id,{v,e}])));
+const names={rpg:"Natrubris",mage:"法師系統",spell:"戰士／法術系統",skeleton:"骨架動畫系統"};
 const paths={game:"M6 7h12c3 0 5 3 5 7s-2 5-4 3l-3-3H8l-3 3c-2 2-4 1-4-3s2-7 5-7z M7 9v5 M4.5 11.5h5 M17 10h.01 M20 13h.01",flask:"M9 3h6 M10 3v7l-5 9q-1 2 1 2h12q2 0 1-2l-5-9V3 M8 15h8",chevron:"m9 5 7 7-7 7",info:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 11v6 M12 7h.01"};
 function icon(k){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.8");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");p.setAttribute("d",paths[k]);s.append(p);if(k==="chevron")s.classList.add("chevron");return s}
 function entry(v,e,hero=false,history=false){
  const card=node("div",undefined,hero?"entry-card hero-card":"entry-card");card.dataset.card=e.id;
  const a=node("a",undefined,hero?"hero":"test-row");a.href=e.href;a.dataset.entry=e.id;
  const label=names[e.id]||e.title;
- const title=node("div",undefined,"text");title.append(node("strong",label),node("small",v.version));
+ const title=node("div",undefined,"text");title.append(node("strong",label),node("small",displayVersion(v,e)));
  if(hero)a.append(icon("game"),title);
  else a.append(icon("flask"),title,icon("chevron"));
  const details=node("details",undefined,"entry-source"),summary=node("summary"),info=node("dl",undefined,"source-info");
- summary.setAttribute("aria-label",label+" "+v.version+" 版本與來源");summary.title="版本與來源";summary.append(icon("info"));
- for(const [k,value,code] of [["版本",v.version,false],["場景來源",e.scene,false],["Git Commit",v.commit,true],["驗證",e.verification,false],["PCK SHA-256",e.pck,true],["Web 外殼 SHA-256",e.web_shell_sha256,true],["原始外殼 SHA-256",e.base_shell_sha256,true]]){
+ summary.setAttribute("aria-label",label+" "+displayVersion(v,e)+" 版本與來源");summary.title="版本與來源";summary.append(icon("info"));
+ for(const [k,value,code] of [["版本",displayVersion(v,e),false],["內部版本",v.version,false],["功能版本識別",e.version_id,true],["場景來源",e.scene,false],["Git Commit",e.source_commit||v.commit,true],["驗證",e.verification,false],["PCK SHA-256",e.pck,true],["Web 外殼 SHA-256",e.web_shell_sha256,true],["原始外殼 SHA-256",e.base_shell_sha256,true]]){
   if(!value)continue;const dd=node("dd");dd.append(node(code?"code":"span",value));info.append(node("dt",k),dd)
  }
+ for(const rel of e.related_versions||[]){const target=versionIndex.get(rel.version_id);if(!target)continue;const dd=node("dd");dd.append(node("span",(names[target.e.id]||target.e.title)+" · "+displayVersion(target.v,target.e)),node("code"," "+rel.version_id));info.append(node("dt",rel.relation==="integrated"?"已整合版本":"同來源測試版本"),dd)}
  details.append(summary,info);card.append(a,details);return card
 }
 let selected=data.versions[0]?.version;
-for(const v of data.versions){const b=node("button",v.version);b.dataset.version=v.version;b.onclick=()=>{selected=v.version;renderVersion()};$("version").append(b)}
+for(const v of data.versions){const b=node("button",displayVersion(v));b.dataset.version=v.version;b.onclick=()=>{selected=v.version;renderVersion()};$("version").append(b)}
 const features=new Map();for(const v of data.versions)for(const e of v.entries)if(e.id!=="rpg"&&e.href)features.set(e.id,names[e.id]||e.title);
 for(const [id,title] of features){const o=node("option",title);o.value=id;$("feature").append(o)}
-function renderVersion(){const v=data.versions.find(v=>v.version===selected),root=$("version-content");root.replaceChildren();for(const b of $("version").children)b.setAttribute("aria-pressed",String(b.dataset.version===selected));if(!v)return;const rpg=v.entries.find(e=>e.id==="rpg"&&e.href);if(rpg)root.append(entry(v,rpg,true));else root.append(node("p","完整遊戲尚未通過驗證。","muted"));root.append(node("h2","此版本的功能測試"));for(const e of v.entries)if(e.id!=="rpg"&&e.href)root.append(entry(v,e))}
+function renderVersion(){const v=data.versions.find(v=>v.version===selected),root=$("version-content");root.replaceChildren();for(const b of $("version").children)b.setAttribute("aria-pressed",String(b.dataset.version===selected));if(!v)return;const rpg=v.entries.find(e=>e.id==="rpg"&&e.href);if(rpg)root.append(entry(v,rpg,true));else root.append(node("p","此來源版本未包含完整遊戲入口。","muted"));root.append(node("h2","此版本的功能測試"));for(const e of v.entries)if(e.id!=="rpg"&&e.href)root.append(entry(v,e))}
 function renderFeature(){const root=$("feature-content"),id=$("feature").value;root.replaceChildren(node("h2",(features.get(id)||"功能")+"的歷史版本"));for(const v of data.versions)for(const e of v.entries)if(e.id===id&&e.href)root.append(entry(v,e,false,true))}
 function mode(feature){$("version-view").hidden=feature;$("feature-view").hidden=!feature;$("by-version").setAttribute("aria-pressed",String(!feature));$("by-feature").setAttribute("aria-pressed",String(feature));feature?renderFeature():renderVersion()}
 $("by-version").onclick=()=>mode(false);$("by-feature").onclick=()=>mode(true);$("feature").onchange=renderFeature;renderVersion();
-for(const a of data.assets){const fig=node("figure"),el=node(a.type==="audio"?"audio":"img");el.src=a.href;if(a.type==="audio")el.controls=true;else{el.alt=a.name;el.loading="lazy"}fig.append(el,node("figcaption",a.name));$("assets").append(fig)}
+
+Object.assign(paths,{monitor:"M3 4h18v13H3z M8 21h8 M12 17v4",sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5",moon:"M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15z",image:"M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M15 7h.01",music:"M9 18V5l11-2v13 M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0 M20 16a3 2 0 1 1-6 0 3 2 0 0 1 6 0",swords:"M3 3l5 1 12 12-4 4L4 8z M14 14l6-6 1-5-5 1-6 6 M3 21l5-5 M3 16l5 5 M16 16l5 5",sparkles:"M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z M20 2v4 M18 4h4",github:"M9 19c-4 1-4-2-6-2 M15 22v-4c0-1-.3-2-1-2 4-.4 6-2 6-6 0-2-1-3-2-4 .3-1 .3-2 0-3-2 0-3 1-4 1-2-.5-4-.5-6 0-1 0-2-1-4-1-.3 1-.3 2 0 3-1 1-2 2-2 4 0 4 2 5.6 6 6-.7 0-1 1-1 2v4",external:"M13 5h6v6 M19 5l-9 9 M19 13v6H5V5h6"});
+const themeModes=["system","light","dark"],themeNames={system:"跟隨系統",light:"亮色模式",dark:"暗色模式"},themeIcons={system:"monitor",light:"sun",dark:"moon"},themeQuery=matchMedia("(prefers-color-scheme: dark)");
+let themeMode=document.documentElement.dataset.themeMode||"system";
+function applyTheme(save=false){document.documentElement.dataset.themeMode=themeMode;document.documentElement.dataset.theme=themeMode==="system"?(themeQuery.matches?"dark":"light"):themeMode;const b=$("theme-toggle");b.replaceChildren(icon(themeIcons[themeMode]));const next=themeModes[(themeModes.indexOf(themeMode)+1)%3];b.title="目前："+themeNames[themeMode]+"；切換至："+themeNames[next];b.setAttribute("aria-label",b.title);if(save)try{localStorage.setItem("natrubris.theme",themeMode)}catch{}}
+$("theme-toggle").onclick=()=>{themeMode=themeModes[(themeModes.indexOf(themeMode)+1)%3];applyTheme(true)};
+themeQuery.addEventListener("change",()=>{if(themeMode==="system")applyTheme()});applyTheme();
+const groups=[{id:"art",name:"圖片與美術素材",desc:"角色、場景、物件、圖示",icon:"image"},{id:"music",name:"音樂與環境聲音",desc:"背景音樂、環境音、其他聲音",icon:"music"},{id:"attack",name:"攻擊與技能音效",desc:"武器、施法、命中、戰鬥音效",icon:"swords"},{id:"effects",name:"動畫與視覺特效",desc:"角色動畫圖、技能特效",icon:"sparkles"}];
+const combatAudio=new Set(["assets/Enemies/Slime/hit_00.wav","assets/Enemies/Slime/hit_01.wav","assets/Player/Audio/hit_player.wav","assets/Player/Audio/SwordSwoosh.wav"]),effectImages=new Set(["assets/Enemies/Slime/DestroySmoke.png","assets/Player/Spripes/AttackSprite01.png"]);
+function category(a){return a.type==="audio"?(combatAudio.has(a.href)?"attack":"music"):effectImages.has(a.href)?"effects":"art"}
+const dialog=$("image-preview");let previewTrigger=null;
+$("preview-close").onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{if(previewTrigger)previewTrigger.focus();previewTrigger=null;$("preview-image").removeAttribute("src")});
+function assetFigure(a){const fig=node("figure");fig.dataset.asset=a.href;
+ if(a.type==="audio"){const el=node("audio");el.src=a.href;el.controls=true;el.preload="none";el.setAttribute("aria-label",a.name);el.addEventListener("play",()=>{for(const other of $("assets").querySelectorAll("audio"))if(other!==el)other.pause()});fig.append(el)}
+ else{const b=node("button",undefined,"asset-preview"),el=node("img");b.type="button";b.setAttribute("aria-label","預覽 "+a.name);el.src=a.href;el.alt=a.name;el.loading="lazy";b.append(el);b.onclick=()=>{previewTrigger=b;$("preview-name").textContent=a.name;$("preview-image").src=a.href;$("preview-image").alt=a.name;dialog.showModal()};fig.append(b)}
+ fig.append(node("figcaption",a.name));return fig
+}
+for(const g of groups){const items=data.assets.filter(a=>category(a)===g.id),d=node("details",undefined,"asset-group"),s=node("summary"),label=node("span",undefined,"asset-label");d.dataset.category=g.id;label.append(node("strong",g.name+"（"+items.length+"）"),node("small",g.desc));s.append(icon(g.icon),label,icon("chevron"));d.append(s);
+ if(items.length){const grid=node("div",undefined,"assets");for(const a of items)grid.append(assetFigure(a));d.append(grid)}else d.append(node("p","目前沒有既有展示素材。","asset-empty muted"));
+ d.addEventListener("toggle",()=>{if(!d.open)for(const a of d.querySelectorAll("audio"))a.pause()});$("assets").append(d)
+}
+$("project-link").prepend(icon("github"));$("project-link").append(icon("external"));
+
 </script></body></html>

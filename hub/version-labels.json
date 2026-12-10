@@ -1,0 +1,28 @@
+{
+  "rpg@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2": {
+    "display_version": "1.0 demo",
+    "related_versions": [
+      {
+        "version_id": "mage@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+        "relation": "same-source"
+      },
+      {
+        "version_id": "spell@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+        "relation": "same-source"
+      },
+      {
+        "version_id": "skeleton@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2",
+        "relation": "same-source"
+      }
+    ]
+  },
+  "mage@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2": {
+    "display_version": "1.0 demo"
+  },
+  "spell@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2": {
+    "display_version": "1.0 demo"
+  },
+  "skeleton@b14244942ba26b4d7856f6c09c7300aaf3ddf2e2": {
+    "display_version": "1.0 demo"
+  }
+}

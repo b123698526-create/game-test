@@ -9,3 +9,14 @@ publish, or expose these artifacts outside loopback until public scope is approv
 Existing historical branches remain untouched. No semantic release tag is assigned
 until release acceptance. The build tool uses all_resources: even Test PCKs may contain
 Boss assets. Do not treat Test exports as public-safe.
+
+## Independent entry versions (catalog schema 2)
+Each verified entry has a stable id@full-source-commit identity, display_version,
+source_commit, and related_versions. Set display labels in hub/version-labels.json
+by exact identity; do not rename artifact paths or change fingerprints. New source
+snapshots may contain only the newly verified feature; older snapshots remain in
+feature history. The release selector uses the RPG label when present, otherwise
+the source snapshot identifier. Explicit related_versions may reference another
+verified entry by identity. same-source means shared source, not proven integration;
+use integrated only after verifying actual integration. Never infer integration from
+matching display labels. Unlabelled entries retain their source snapshot identifier.
